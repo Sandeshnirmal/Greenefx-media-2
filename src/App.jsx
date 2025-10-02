@@ -4,6 +4,8 @@ import Homepage from "./pages/Home.jsx";
 import Course from "./pages/Courses.jsx";
 import Service from "./pages/Service.jsx";
 import PortfolioPage from "./pages/Service1.jsx";
+import Service2 from "./pages/Service2.jsx";
+import GraphicDesign from "./pages/Service3.jsx";
 import Blog from "./pages/Blog.jsx";
 
 
@@ -25,6 +27,8 @@ function App() {
         <Route
           path="/services" element={<Service />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/creative_add" element={<Service2 />} />
+        <Route path="/graphic_design" element={<GraphicDesign />} />
         <Route path="/blog" element={<Blog />} />
 
       </Routes>

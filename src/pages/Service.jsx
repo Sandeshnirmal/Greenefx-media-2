@@ -234,14 +234,14 @@ export default function Service() {
       title: "Creative Advertising & Promotions",
       description:
         "Your brand deserves to stand out. Our creative ad campaigns are designed to capture attention, connect with your audience, and drive real results. From TV commercials to social media promotions, we blend creativity and strategy to help your brand shine in the competitive marketplace.",
-      link: "#/services/advertising",
+      link: "/creative_add",
     },
     {
       icon: Palette,
       title: "Graphic Design & Branding",
       description:
         "We craft visual identities that leave a lasting impression. From logos and brand guidelines to brochures and packaging, our designs reflect professionalism and creativity. We ensure your brand not only looks good but also communicates trust and value.",
-      link: "#/services/branding",
+      link: "/graphic_design",
     },
   ];
 

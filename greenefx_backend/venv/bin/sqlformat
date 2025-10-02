@@ -1,4 +1,6 @@
-#!/home/santhakumar/Documents/project/Greenefx-media-2/greenefx_backend/venv/bin/python3
+#!/bin/sh
+'''exec' "/home/sandesh-nirmal/Documents/GreenEFX project/greenefx-media/GreenEFX_media/greenefx_backend/venv/bin/python3" "$0" "$@"
+' '''
 # -*- coding: utf-8 -*-
 import re
 import sys

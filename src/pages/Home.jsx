@@ -692,19 +692,20 @@ const ClientTestimonials = () => {
       img: "https://placehold.co/80x80/cccccc/333333?text=JM",
     },
     {
-      name: "Selvaganapathi Thirunavukkarasu",
-      role: "client",
-      text: "Excellent work at the right time.",
-      rating: 4.5,
-      img: "https://placehold.co/80x80/cccccc/333333?text=ST",
-    },
-    {
       name: "saravanan K B balakrishnan",
       role: "Client",
       text: "Greenfx 3D Animations impressed us with their stunning visuals and creative excellence. Their professional and reliable team brought our ideas to life beyond our expectations, and we're grateful for their exceptional work.",
       rating: 5,
       img: "https://placehold.co/80x80/cccccc/333333?text=SB",
     },
+    {
+      name: "Selvaganapathi Thirunavukkarasu",
+      role: "client",
+      text: "Excellent work at the right time.",
+      rating: 4.5,
+      img: "https://placehold.co/80x80/cccccc/333333?text=ST",
+    },
+
     {
       name: "Enoch Thomas",
       role: "Client",
@@ -740,7 +741,7 @@ const ClientTestimonials = () => {
   }, [totalPages]);
 
   useEffect(() => {
-    const interval = setInterval(advancePage, 7000);
+    const interval = setInterval(advancePage, 10000);
     return () => clearInterval(interval);
   }, [advancePage]);
 
@@ -887,19 +888,19 @@ const StudentTestimonials = () => {
     {
       name: "STUDENT NAME",
       role: "3d&VFX",
-      text: "I completed their 3D Animation & VFX program; the curriculum was comprehensive, instructors were approachable, and the facilities were well equipped.",
-      img: "https://placehold.co/200x250/cccccc/333333?text=Student",
+      text: "Very Good Place to Learn and Really Good Institute",
+      img: "src/assets/raghul.jpeg",
     },
     {
-      name: "DAVID LEE",
-      role: "Graphics Design",
-      text: "The GreenEFX team is committed to your success — you truly feel they care about your career and development. Highly recommended!",
-      img: "https://placehold.co/200x250/e0e0e0/555555?text=Student",
+      name: " Pavithran",
+      role: "3d&VFX",
+      text: "It's really amazing to learn in this institute",
+      img: "src/assets/pavithran.webp",
     },
     {
-      name: "SARAH CHEN",
-      role: "Web Development",
-      text: "An amazing learning environment. The hands-on projects were invaluable and helped me build a strong portfolio to start my career.",
+      name: "Yaswanth",
+      role: "Grapich Designer",
+      text: "It's really good institute at vellore.",
       img: "https://placehold.co/200x250/dddddd/444444?text=Student",
     },
   ];
@@ -944,11 +945,11 @@ const StudentTestimonials = () => {
                       </p>
                     </div>
                   </div>
-                  <div className="w-full md:w-3/5 h-64 md:h-full rounded-2xl shadow-2xl -ml-0 md:-ml-12 order-1 md:order-2 mb-6 md:mb-0">
+                  <div className=" md:w-3/5 h-64 md:h-full rounded-2xl shadow-2xl -ml-0 md:-ml-12 order-1 md:order-2 mb-6 md:mb-0">
                     <img
                       src={s.img}
                       alt="Student photo"
-                      className="w-full h-full object-cover rounded-2xl"
+                      className="w-full h-full object-contain rounded-2xl"
                     />
                   </div>
                 </div>
@@ -996,73 +997,50 @@ const StudentTestimonials = () => {
 const Careers = () => (
   <section
     id="career"
-    className="min-h-screen flex flex-col justify-center py-20 lg:py-32"
+    className="h-[80vh] flex flex-col justify-center py-20 lg:py-32 bg-gray-100"
+    style={{
+      backgroundImage:
+        "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234caf4f' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+    }}
   >
     <div className="container mx-auto px-6 lg:px-8">
       <div className="text-center mb-12 lg:mb-16">
         <h2 className="text-4xl lg:text-5xl font-bold text-[#4CAF4F]">
-          Careers
+          Join Our Team
         </h2>
-        <p className="mt-4 max-w-3xl mx-auto text-gray-600 leading-relaxed text-base md:text-lg">
-          We believe that our greatest asset is our people. We are passionate
-          about creating a dynamic and inclusive work environment where
-          employees can thrive and achieve their full potential.
+        <p className="mt-4 max-w-3xl mx-auto text-gray-700 leading-relaxed text-base md:text-lg">
+          We are always looking for passionate and talented individuals to join
+          our creative team. Explore the opportunities to grow with us.
         </p>
       </div>
-      <div className="flex flex-col md:flex-row gap-8 lg:gap-12">
-        {[
-          {
-            title: "Internship opportunities",
-            img: "https://placehold.co/600x300/e2e8f0/333333?text=Internship+Team",
-          },
-          {
-            title: "Job opportunities",
-            img: "https://placehold.co/600x300/d1d5db/333333?text=Job+Opportunity",
-          },
-        ].map((card, i) => (
-          <div
-            key={i}
-            className="w-full md:w-1/2 bg-white rounded-xl shadow-lg overflow-hidden"
-          >
-            <div className="relative">
-              <img
-                src={card.img}
-                alt={card.title}
-                className="w-full h-64 object-cover"
-              />
-              <div className="absolute inset-0 bg-black/30"></div>
-              <h3 className="absolute bottom-4 left-4 text-white text-2xl md:text-3xl font-bold">
-                {card.title}
-              </h3>
-            </div>
-            <div className="p-6 lg:p-8">
-              <ul className="space-y-3 mb-4 text-gray-700 text-base">
-                <li className="flex items-start">
-                  <span className="text-green-500 mr-2 mt-1">✓</span>Accredited
-                  certification courses
-                </li>
-                <li className="flex items-start">
-                  <span className="text-green-500 mr-2 mt-1">✓</span>Hands-on
-                  practical training
-                </li>
-                <li className="flex items-start">
-                  <span className="text-green-500 mr-2 mt-1">✓</span>
-                  Industry-recognized qualifications
-                </li>
-              </ul>
-              <p className="text-gray-600 mb-6 leading-relaxed text-base">
-                Internship Program for BSc Visual Communication at GreenEFX
-                Media, we understand the importance of hands-on experience.
-              </p>
+      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden group">
+        <div className="md:flex">
+          <div className="md:w-1/2">
+            <img
+              className="h-64 w-full object-cover md:h-full transition-transform duration-500 group-hover:scale-105"
+              src="src/assets/carers_.webp"
+              alt="Team members collaborating"
+            />
+          </div>
+          <div className="md:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+            <h3 className="text-2xl lg:text-3xl font-bold text-gray-800 mb-4">
+              Current Openings
+            </h3>
+            <p className="text-gray-600 mb-6 leading-relaxed">
+              We are expanding our team and have exciting opportunities for
+              creative individuals. If you have a passion for design,
+              animation, or digital marketing, we would love to hear from you.
+            </p>
+            <div className="mt-auto">
               <a
                 href="#"
-                className="w-full block text-center bg-[#4CAF4F] text-white font-semibold py-3 rounded-lg hover:bg-green-600 transition-colors duration-300 text-base lg:text-lg"
+                className="inline-block bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
               >
-                Find Training &rarr;
+                View Open Positions
               </a>
             </div>
           </div>
-        ))}
+        </div>
       </div>
     </div>
   </section>
@@ -1070,7 +1048,7 @@ const Careers = () => (
 
 // Contact Component
 const Contact = () => (
-  <section className="min-h-[90vh] md:min-h-[95vh] lg:min-h-[85vh] flex flex-col justify-center py-20 lg:py-32">
+  <section className="h-[80vh] md:min-h-[95vh] lg:min-h-[85vh] flex flex-col justify-center py-20 lg:py-32">
     <div className="container mx-auto px-6 lg:px-8">
       <div className="text-center mb-12 lg:mb-16">
         <h2 className="text-4xl lg:text-5xl font-bold text-[#4CAF4F]">
@@ -1094,6 +1072,7 @@ const Contact = () => (
             <p className="mb-10 text-white/90 text-sm sm:text-base md:text-lg lg:text-xl">
               Say something to start a live chat!
             </p>
+            src/assets/carers_.webp
             <div className="space-y-8 font-medium text-sm sm:text-base md:text-lg lg:text-xl">
               <div className="flex items-center">
                 <FontAwesomeIcon icon={faPhoneAlt} className="text-xl mr-4" />
@@ -1194,21 +1173,19 @@ const Contact = () => (
                 Select Subject?
               </h4>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
-                {[
-                  "Business enquiry",
-                  "Course enquiry",
-                  "General enquiry",
-                ].map((subject, i) => (
-                  <label key={i} className="flex items-center">
-                    <input
-                      type="radio"
-                      name="subject"
-                      value={subject}
-                      className="form-radio text-green-500 focus:ring-green-500"
-                    />
-                    <span className="ml-2 text-gray-700">{subject}</span>
-                  </label>
-                ))}
+                {["Business enquiry", "Course enquiry", "General enquiry"].map(
+                  (subject, i) => (
+                    <label key={i} className="flex items-center">
+                      <input
+                        type="radio"
+                        name="subject"
+                        value={subject}
+                        className="form-radio text-green-500 focus:ring-green-500"
+                      />
+                      <span className="ml-2 text-gray-700">{subject}</span>
+                    </label>
+                  )
+                )}
               </div>
             </div>
             <div className="mb-6">
