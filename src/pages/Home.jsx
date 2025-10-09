@@ -98,7 +98,7 @@ const Navbar = () => {
             <img
               src="src/assets/Gefx_logo.webp"
               alt="Greens Logo"
-              className="h-[5vw] md:h-[4rem] w-auto transition-all duration-300"
+              className="h-[5vw] md:h-[4vw] w-auto transition-all duration-300"
               onError={(e) => {
                 e.target.onerror = null;
                 e.target.src =
@@ -140,7 +140,7 @@ const Navbar = () => {
             </li>
           </ul>
           <a
-            href="#"
+            href="#contact"
             className={`hidden md:block bg-transparent border-2 rounded-lg text-base px-6 lg:px-8 py-2 lg:py-3 font-semibold transition-all duration-300  ${buttonClasses}`}
           >
             Enquire Now
@@ -255,7 +255,7 @@ const HeroCarousel = () => {
       img: "src/assets/image.webp",
     },
     {
-      title: "App Design & Devlopment",
+      title: "App Design & Development",
       color: "text-[#e58a43]",
       features: [
         "Expert Instructor",
@@ -268,7 +268,7 @@ const HeroCarousel = () => {
       img: "src/assets/image.webp",
     },
     {
-      title: "Web Design & Devlopment",
+      title: "Web Design & Development",
       color: "text-[#e58a43]",
       features: [
         "Expert Instructor",
@@ -997,7 +997,7 @@ const StudentTestimonials = () => {
 const Careers = () => (
   <section
     id="career"
-    className="h-[80vh] flex flex-col justify-center py-20 lg:py-32 bg-gray-100"
+    className="py-20 lg:py-32 bg-gray-100"
     style={{
       backgroundImage:
         "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234caf4f' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
@@ -1028,8 +1028,8 @@ const Careers = () => (
             </h3>
             <p className="text-gray-600 mb-6 leading-relaxed">
               We are expanding our team and have exciting opportunities for
-              creative individuals. If you have a passion for design,
-              animation, or digital marketing, we would love to hear from you.
+              creative individuals. If you have a passion for design, animation,
+              or digital marketing, we would love to hear from you.
             </p>
             <div className="mt-auto">
               <a
@@ -1048,7 +1048,7 @@ const Careers = () => (
 
 // Contact Component
 const Contact = () => (
-  <section className="h-[80vh] md:min-h-[95vh] lg:min-h-[85vh] flex flex-col justify-center py-20 lg:py-32">
+  <section id="contact" className="max-h-[80vh]h-auto flex flex-col justify-center py-20 lg:py-32">
     <div className="container mx-auto px-6 lg:px-8">
       <div className="text-center mb-12 lg:mb-16">
         <h2 className="text-4xl lg:text-5xl font-bold text-[#4CAF4F]">

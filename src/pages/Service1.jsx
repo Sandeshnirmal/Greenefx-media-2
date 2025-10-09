@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -10,6 +10,7 @@ import {
   faTwitter,
   faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
+import { gsap } from "gsap";
 
 // Data for the portfolio videos
 const portfolioVideos = [
@@ -22,7 +23,7 @@ const portfolioVideos = [
     image: "/src/assets/mqdefault_6s.webp",
   },
   {
-    id: "e3-q5gQ_z1g", // Example: Blender Open Movie
+    id: "f_ngITL9ku4", // Example: Blender Open Movie
     title: "Sintel - Animated Fantasy Short Film",
     description:
       "A classic example of character animation and fantasy world-building using open-source tools. This emotional story showcases our expertise in character design, rigging, and animation, bringing a powerful narrative to life through compelling visuals.",
@@ -30,7 +31,7 @@ const portfolioVideos = [
     image: "/src/assets/mqdefault_6s.webp",
   },
   {
-    id: "LQS_jZg5T5g", // Example: Product Visualization
+    id: "EZ7VTKX7nC0", // Example: Product Visualization
     title: "Modern Furniture Visualization",
     description:
       "Photorealistic 3D rendering and animation for a high-end furniture product line. We focused on capturing the intricate details of the materials, from the wood grain to the fabric textures, to create a truly immersive and realistic product showcase that helped the client boost their online sales significantly.",
@@ -243,10 +244,40 @@ const PortfolioCard = ({ video }) => (
 
 // View for displaying the grid of all portfolio items
 const PortfolioGridView = () => {
+  const [selectedVideo, setSelectedVideo] = useState(null);
+  const modalContentRef = useRef(null);
+
+  // GSAP animation for the modal
+  useEffect(() => {
+    if (selectedVideo && modalContentRef.current) {
+      gsap.fromTo(
+        modalContentRef.current,
+        {
+          boxShadow: "1 2 3 3px rgba(76, 175, 79, 0.7)",
+        },
+        {
+          boxShadow: "0 0 20px 10px rgba(76, 175, 79, 0)",
+          duration: 1.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "power1.inOut",
+        }
+      );
+    }
+  }, [selectedVideo]);
+
   const filteredVideos = portfolioVideos.filter(video =>
     video.category.toLowerCase().includes('3d animation') ||
     video.category.toLowerCase().includes('vfx')
   );
+
+  const openModal = (video) => {
+    setSelectedVideo(video);
+  };
+
+  const closeModal = () => {
+    setSelectedVideo(null);
+  };
 
   return (
     <div className="bg-gray-50 font-sans">
@@ -262,22 +293,53 @@ const PortfolioGridView = () => {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
             {filteredVideos.map((video) => (
-              <a
-                href={`https://www.youtube.com/watch?v=${video.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <div
                 key={video.id}
-                className="no-underline h-full"
+                className="no-underline h-full cursor-pointer"
+                onClick={() => openModal(video)}
               >
                 <PortfolioCard video={video} />
-              </a>
+              </div>
             ))}
           </div>
         </div>
       </main>
+
+      {selectedVideo && (
+        <div className="fixed inset-0 bg-white z-50 flex items-center justify-center">
+            <div ref={modalContentRef} className="relative w-full h-full flex items-center justify-center">
+                <button
+                    onClick={closeModal}
+                    className="absolute top-5 right-5 text-gray-800 text-4xl z-20"
+                >
+                    &times;
+                </button>
+
+                <div className="max-w-7xl w-full mx-auto p-4 md:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                    <div className="lg:col-span-3 relative" style={{ paddingBottom: "56.25%" }}>
+                        <iframe
+                            className="absolute top-0 left-0 w-full h-full rounded-lg shadow-2xl"
+                            src={`https://www.youtube.com/embed/${selectedVideo.id}?autoplay=1&rel=0&showinfo=0`}
+                            title={selectedVideo.title}
+                            frameBorder="1"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                        ></iframe>
+                    </div>
+                    <div className="lg:col-span-2 text-gray-800">
+                        <p className="text-sm font-semibold text-green-600 uppercase tracking-wider">
+                            {selectedVideo.category}
+                        </p>
+                        <h2 className="text-3xl md:text-4xl font-bold my-3">{selectedVideo.title}</h2>
+                        <p className="text-gray-600 text-lg leading-relaxed">{selectedVideo.description}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+      )}
     </div>
   );
-}
+};
 
 // Footer Component
 const Footer = () => (

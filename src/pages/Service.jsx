@@ -96,7 +96,7 @@ const Navbar = () => {
             <img
               src="src/assets/Gefx_logo.webp"
               alt="Greens Logo"
-              className="h-[4.5vw] transition-all duration-300"
+              className="h-[4vw] min-h-[6vh]  w-auto transition-all duration-300"
               onError={(e) => {
                 e.target.onerror = null;
                 e.target.src =
@@ -139,7 +139,7 @@ const Navbar = () => {
             </li>
           </ul>
           <a
-            href="#"
+            href="/#contact"
             className={`hidden md:block bg-transparent border-2 rounded-lg text-base px-6 lg:px-8 py-2 lg:py-3 font-semibold transition-all duration-300  ${buttonClasses}`}
           >
             Enquire Now
@@ -205,7 +205,7 @@ const Navbar = () => {
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/#contact"
                   className={`block rounded-lg px-6 py-2 font-semibold ${buttonClasses}`}
                 >
                   Enquire Now
