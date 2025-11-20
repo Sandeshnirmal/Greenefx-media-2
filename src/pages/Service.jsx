@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 import {
   Film,
   Megaphone,
@@ -41,9 +42,9 @@ const IconWrapper = ({ icon: Icon, className }) => (
 );
 
 // Service Card Component
-const ServiceCard = ({ icon, title, children, link }) => (
-  <a
-    href={link}
+const ServiceCard = ({ icon, title, children, serviceId }) => (
+  <Link
+    to={`/services/${serviceId}`}
     className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 ease-in-out p-8 border border-gray-100/50 flex flex-col items-start h-full no-underline text-current focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
   >
     <IconWrapper icon={icon} />
@@ -53,7 +54,7 @@ const ServiceCard = ({ icon, title, children, link }) => (
       <span>Learn More</span>
       <ArrowRight className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
     </div>
-  </a>
+  </Link>
 );
 
 //Navbar Component
@@ -221,29 +222,25 @@ const Navbar = () => {
 
 // Main Service Component
 export default function Service() {
-  const services = [
-    {
-      icon: Film,
-      title: "3D Animation & VFX",
-      description:
-        "We bring imagination to life with high-quality 3D Animation and Visual Effects. From product visualizations to cinematic sequences, our team delivers stunning visuals that educate, entertain, and engage. Whether it’s for films, advertisements, or educational content, our animations make ideas unforgettable.",
-      link: "/portfolio",
-    },
-    {
-      icon: Megaphone,
-      title: "Creative Advertising & Promotions",
-      description:
-        "Your brand deserves to stand out. Our creative ad campaigns are designed to capture attention, connect with your audience, and drive real results. From TV commercials to social media promotions, we blend creativity and strategy to help your brand shine in the competitive marketplace.",
-      link: "/creative_add",
-    },
-    {
-      icon: Palette,
-      title: "Graphic Design & Branding",
-      description:
-        "We craft visual identities that leave a lasting impression. From logos and brand guidelines to brochures and packaging, our designs reflect professionalism and creativity. We ensure your brand not only looks good but also communicates trust and value.",
-      link: "/graphic_design",
-    },
-  ];
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const response = await axios.get("http://127.0.0.1:8000/api/services/"); // Assuming Django runs on 8000
+        setServices(response.data);
+      } catch (err) {
+        setError("Failed to fetch services. Please try again later.");
+        console.error("Error fetching services:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchServices();
+  }, []); // Empty dependency array means this effect runs once on mount
 
   const digitalMarketingSubServices = [
     {
@@ -267,6 +264,22 @@ export default function Service() {
       description: "Engaging content that drives trust and conversions.",
     },
   ];
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen text-xl">
+        Loading services...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex justify-center items-center min-h-screen text-xl text-red-600">
+        {error}
+      </div>
+    );
+  }
 
   return (
     <div className="bg-gray-50 min-h-screen font-sans text-gray-800">
@@ -316,12 +329,12 @@ export default function Service() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-            {services.map((service, index) => (
+            {services.map((service) => (
               <ServiceCard
-                key={index}
-                icon={service.icon}
+                key={service.id} // Use unique id from backend
+                icon={Film} // Placeholder, as icon name won't come from backend directly
                 title={service.title}
-                link={service.link}
+                serviceId={service.id} // Link to individual service page
               >
                 {service.description}
               </ServiceCard>

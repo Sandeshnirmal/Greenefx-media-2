@@ -15,9 +15,20 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include # Import include
+from django.urls import path, include
+from django.conf import settings # Import settings
+from django.conf.urls.static import static # Import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('contact_mail.urls')), # Include contact_mail app URLs
+    path('api/', include('contact_mail.urls')), # Our new contact_mail app
+    path('api/', include('blogs.urls')), # Our new blogs app
+    path('api/', include('training.urls')), # Our new training app
+    path('api/', include('services.urls')), # Our new services app
+    path('api/', include('student.urls')), # Our new student app
+    path('api/', include('client.urls')), # Our new client app
 ]
+
+# Serve media files during development
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

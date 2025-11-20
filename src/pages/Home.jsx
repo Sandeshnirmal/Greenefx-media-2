@@ -30,6 +30,13 @@ import {
   faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
 import { Link } from "react-router-dom";
+import axios from "axios"; // Import axios
+import {
+  mockHeroSlides,
+  mockServices,
+  mockCareerOpportunities,
+  mockCourses // Assuming training cards come from mockCourses
+} from "../api/mockData"; // Import mock data
 
 
 // Helper Components
@@ -134,9 +141,9 @@ const Navbar = () => {
               </a>
             </li>
             <li>
-              <a href="#" className="hover:opacity-75 transition-opacity">
+              <Link to="/blog" className="hover:opacity-75 transition-opacity">
                 Blog
-              </a>
+              </Link>
             </li>
           </ul>
           <a
@@ -200,9 +207,9 @@ const Navbar = () => {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:opacity-75">
+                <Link to="/blog" className="hover:opacity-75">
                   Blog
-                </a>
+                </Link>
               </li>
               <li>
                 <a
@@ -224,80 +231,16 @@ const Navbar = () => {
 const HeroCarousel = () => {
   const carouselRef = useRef(null);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [heroSlides, setHeroSlides] = useState([]); // State for dynamic hero slides
 
-  const heroSlides = [
-    {
-      title: "SOCIAL MEDIA MARKETING",
-      color: "text-[#e58a43]",
-      features: [
-        "High-quality visuals that captivate audiences."
-      ],
-      img: "src/assets/image.webp",
-    },
-    {
-      title: "GRAPHICS DESIGN",
-      color: "text-[#42B4EE]",
-      features: [
-        "Creative Design Theory",
-        "Adobe Creative Suite",
-        "Portfolio Development",
-      ],
-      img: "src/assets/image.webp",
-    },
-    {
-      title: "3D ANIMATION & VFX",
-      color: "text-[#42B4EE]",
-      features: [
-        "Modeling & Texturing",
-        "Visual Effects Compositing",
-        "Industry Standard Software",
-      ],
-      img: "src/assets/image.webp",
-    },
-    {
-      title: "App Design & Development",
-      color: "text-[#e58a43]",
-      features: [
-        "Expert Instructor",
-        "Cutting-Edge facilities",
-        "Comprehensive Course Selection",
-        "Expert Instructor",
-        "Cutting-Edge facilities",
-        "Comprehensive Course Selection",
-      ],
-      img: "src/assets/image.webp",
-    },
-    {
-      title: "Web Design & Development",
-      color: "text-[#e58a43]",
-      features: [
-        "Expert Instructor",
-        "Cutting-Edge facilities",
-        "Comprehensive Course Selection",
-        "Expert Instructor",
-        "Cutting-Edge facilities",
-        "Comprehensive Course Selection",
-      ],
-      img: "src/assets/image.webp",
-    },
-    {
-      title: "Content Creation",
-      color: "text-[#e58a43]",
-      features: [
-        "Expert Instructor",
-        "Cutting-Edge facilities",
-        "Comprehensive Course Selection",
-        "Expert Instructor",
-        "Cutting-Edge facilities",
-        "Comprehensive Course Selection",
-      ],
-      img: "src/assets/image.webp",
-    },
-  ];
+  useEffect(() => {
+    // Simulate fetching data
+    setHeroSlides(mockHeroSlides);
+  }, []);
 
   const scroll = useCallback(
     (direction) => {
-      if (carouselRef.current) {
+      if (carouselRef.current && heroSlides.length > 0) {
         const scrollAmount = carouselRef.current.offsetWidth;
         let newSlide = currentSlide + direction;
 
@@ -320,12 +263,14 @@ const HeroCarousel = () => {
   );
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      scroll(1);
-    }, 7000);
+    if (heroSlides.length > 0) { // Only start interval if slides are loaded
+      const interval = setInterval(() => {
+        scroll(1);
+      }, 7000);
 
-    return () => clearInterval(interval);
-  }, [scroll]);
+      return () => clearInterval(interval);
+    }
+  }, [scroll, heroSlides.length]);
 
   return (
     <div className="relative flex-grow flex flex-col justify-center w-full">
@@ -444,6 +389,11 @@ const AboutUs = () => (
 // Services Component
 const Services = () => {
   const carouselRef = useRef(null);
+  const [serviceCards, setServiceCards] = useState([]); // State for dynamic service cards
+
+  useEffect(() => {
+    setServiceCards(mockServices); // Load mock data
+  }, []);
 
   const scroll = (direction) => {
     if (carouselRef.current) {
@@ -454,41 +404,6 @@ const Services = () => {
       });
     }
   };
-
-  const serviceCards = [
-    {
-      title: "3D ANIMATION & VFX",
-      icon: faCogs,
-      bgColor: "bg-green-500/10",
-      textColor: "text-green-500",
-      description:
-        "We bring imagination to life with high-quality 3D Animation and Visual Effects. From product visualizations to cinematic sequences, our team delivers stunning visuals that educate, entertain, and engage. Whether it’s for films, advertisements, or educational content, our animations make ideas unforgettable.",
-    },
-    {
-      title: "GRAPHICS DESIGN SERVICES",
-      icon: faPaintBrush,
-      bgColor: "bg-green-500/10",
-      textColor: "text-green-500",
-      description:
-        "We craft visual identities that leave a lasting impression. From logos and brand guidelines to brochures and packaging, our designs reflect professionalism and creativity. We ensure your brand not only looks good but also communicates trust and value.",
-    },
-    {
-      title: "Creative Advertising & Promotions",
-      icon: faBullhorn,
-      bgColor: "bg-green-500/10",
-      textColor: "text-green-500",
-      description:
-        "Your brand deserves to stand out. Our creative ad campaigns are designed to capture attention, connect with your audience, and drive real results. From TV commercials to social media promotions, we blend creativity and strategy to help your brand shine in the competitive marketplace.",
-    },
-    {
-      title: "Digital Marketing",
-      icon: faChartSimple,
-      bgColor: "bg-green-500/10",
-      textColor: "text-green-500",
-      description:
-        "Grow your business in the digital age with our 360° digital marketing solutions. We specialize in: SEO (Search Engine Optimization) – Get found on Google and increase organic traffic. Social Media Marketing – Build strong online presence and engage your audience. Paid Advertising – Targeted ad campaigns to maximize ROI. Content Marketing – Engaging content that drives trust and conversions. We don’t just market your brand—we help it connect, engage, and grow.",
-    },
-  ];
 
   return (
     <section
@@ -519,11 +434,13 @@ const Services = () => {
             >
               <div className="group bg-white/60 backdrop-blur-lg rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col text-center p-8 transform hover:-translate-y-2 min-h-[480px] md:min-h-[520px] ">
                 <div
-                  className={`mx-auto mb-6 ${card.bgColor} w-16 h-16 p-4 rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110`}
+                  className={`mx-auto mb-6 ${card.bgColor || "bg-green-500/10"} w-16 h-16 p-4 rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110`}
                 >
+                  {/* You'll need to map string icon names to actual FontAwesomeIcon components or Lucide-React icons */}
+                  {/* For now, using a placeholder for dynamic icons */}
                   <FontAwesomeIcon
-                    icon={card.icon}
-                    className={`text-4xl ${card.textColor}`}
+                    icon={faCogs} // Placeholder, will need dynamic mapping
+                    className={`text-4xl ${card.textColor || "text-green-500"}`}
                   />
                 </div>
                 <h3
@@ -566,6 +483,17 @@ const Services = () => {
 // Our Clients Component
 const OurClients = () => {
   const carouselRef = useRef(null);
+  const [clientLogos, setClientLogos] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://localhost:8000/api/clients/")
+      .then((response) => {
+        setClientLogos(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching client logos:", error);
+      });
+  }, []);
 
   const scroll = useCallback((direction) => {
     if (carouselRef.current) {
@@ -579,10 +507,12 @@ const OurClients = () => {
 
   useEffect(() => {
     const carousel = carouselRef.current;
-    if (!carousel) return;
+    if (!carousel || clientLogos.length === 0) return;
 
     const interval = setInterval(() => {
-      if (carousel.scrollLeft >= carousel.scrollWidth / 4) {
+      // Logic to duplicate clients for infinite scroll if needed, or handle end of list
+      // For now, let's just loop
+      if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth) {
         carousel.scrollTo({ left: 0, behavior: "auto" });
       } else {
         scroll(1);
@@ -590,40 +520,10 @@ const OurClients = () => {
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [scroll]);
+  }, [scroll, clientLogos]);
 
-  const clientLogos = [
-    "1_Dr_Sudhagar_dental_Clinic.png",
-    "2_Royal.png",
-    "276280030_107025831956204_6854748416881890137_n.jpg",
-    "3_SSS.png",
-    "481701745_9795254133826553_8839703244598464617_n.jpg",
-    "490473335_1195283738963434_6468746702482428843_n.jpg",
-    "66bf8f2631094dd935e82f22.jpg",
-    "9_apple.png",
-    "AraniBioTech_logo_png.png",
-    "Big Day Photography - Logo.jpg",
-    "IDA_Ragistar_Logo_Final_1.png",
-    "Lakshmi Brand logo.png",
-    "logo_png.png",
-    "Logo_v03.png",
-    "mother_land_propreties.png",
-    "ragavndra.png",
-    "Santham cheimals.png",
-    "saranya-studio.png",
-    "Screenshot 2025-08-04 130245.png",
-    "spring1.png",
-    "srinivasa.jfif",
-    "Sripuram Red Logo.png",
-    "St Paul Logo.jpg",
-    "Suntech logo updated .png",
-    "untitled_1_2190.exr",
-    "Untitled-1.png",
-    "vellore_home_care.png",
-    "vsy.png",
-    "WhatsApp Image 2025-02-01 at 09.37.26.jpeg",
-  ];
-  const duplicatedClients = [...clientLogos, ...clientLogos];
+  // If you want to duplicate clients for an infinite scroll effect
+  const displayedClients = clientLogos.length > 0 ? [...clientLogos, ...clientLogos] : [];
 
   return (
     <section className="py-16 lg:py-24 bg-gray-50">
@@ -638,14 +538,14 @@ const OurClients = () => {
             ref={carouselRef}
             className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4"
           >
-            {duplicatedClients.map((logo, index) => (
+            {displayedClients.map((client, index) => (
               <div
                 key={index}
                 className="flex-shrink-0 w-48 h-40 flex items-center justify-center p-4 lg:p-6 border-2 border-gray-200 rounded-xl bg-white shadow-md mx-4"
               >
                 <img
-                  src={`/src/assets/BNI_Client_logos/${logo}`}
-                  alt={`Client Logo ${index + 1}`}
+                  src={client.logo} // The API now returns the full URL
+                  alt={client.name}
                   className="max-h-full max-w-full object-contain"
                 />
               </div>
@@ -674,55 +574,35 @@ const ClientTestimonials = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const testimonialsRef = useRef(null);
   const [itemsPerPage, setItemsPerPage] = useState(3);
-
-  const testimonials = [
+  // Static data for client testimonials
+  const clientTestimonials = [
     {
-      name: "ALPHAEUS JAYACHANDRAN",
-      role: "Client",
-      text: "Our experience with EFX Multimedia was exceptional. They delivered a promotional video with high-quality visuals and engaging animations that perfectly captured our message. We highly recommend them for their creativity, professionalism, and commitment to education.",
-      rating: 4,
-      img: "https://placehold.co/80x80/cccccc/333333?text=AJ",
-      isFeatured: true,
-    },
-    {
-      name: "Joel Medikalaji",
-      role: "Client",
-      text: "We got our explanation video for our start-up it was fabulous from the scrach it was smooth and can recomend them for budget, quality -timely delivery",
+      name: "John Doe",
+      role: "CEO, Company A",
+      testimonial:
+        "Greenefx Media exceeded our expectations with their creative solutions. Their team is highly professional and delivered outstanding results for our marketing campaign.",
       rating: 5,
-      img: "https://placehold.co/80x80/cccccc/333333?text=JM",
+      image: "src/assets/client_image/client1.png",
     },
     {
-      name: "saravanan K B balakrishnan",
-      role: "Client",
-      text: "Greenfx 3D Animations impressed us with their stunning visuals and creative excellence. Their professional and reliable team brought our ideas to life beyond our expectations, and we're grateful for their exceptional work.",
+      name: "Jane Smith",
+      role: "Marketing Director, Company B",
+      testimonial:
+        "The web design and development services from Greenefx Media were exceptional. They understood our vision perfectly and brought it to life with precision.",
+      rating: 4.5,
+      image: "src/assets/pavithran.webp",
+    },
+    {
+      name: "Alice Johnson",
+      role: "Founder, Startup C",
+      testimonial:
+        "Our branding project with Greenefx Media was a huge success. Their innovative approach and attention to detail helped us establish a strong brand identity.",
       rating: 5,
-      img: "https://placehold.co/80x80/cccccc/333333?text=SB",
-    },
-    {
-      name: "Selvaganapathi Thirunavukkarasu",
-      role: "client",
-      text: "Excellent work at the right time.",
-      rating: 4.5,
-      img: "https://placehold.co/80x80/cccccc/333333?text=ST",
-    },
-
-    {
-      name: "Enoch Thomas",
-      role: "Client",
-      text: "One Stop Solution for Graphic design at Vellore. Great 👍 for global services.",
-      rating: 4.5,
-      img: "https://placehold.co/80x80/cccccc/333333?text=ET",
-    },
-    {
-      name: "Michael",
-      role: "Marketer",
-      text: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
-      rating: 4,
-      img: "https://placehold.co/80x80/cccccc/333333?text=MB",
+      image: "src/assets/raghul.jpeg",
     },
   ];
 
-  const totalPages = Math.ceil(testimonials.length / itemsPerPage);
+  const totalPages = Math.ceil(clientTestimonials.length / itemsPerPage);
 
   const updateItemsPerPage = useCallback(() => {
     if (window.innerWidth < 768) setItemsPerPage(1);
@@ -748,10 +628,10 @@ const ClientTestimonials = () => {
   useEffect(() => {
     if (testimonialsRef.current) {
       const container = testimonialsRef.current;
-      const scrollAmount = (container.scrollWidth / testimonials.length) * (currentPage * itemsPerPage);
+      const scrollAmount = (container.scrollWidth / clientTestimonials.length) * (currentPage * itemsPerPage);
       container.style.transform = `translateX(-${scrollAmount}px)`;
     }
-  }, [currentPage, itemsPerPage, testimonials.length]);
+  }, [currentPage, itemsPerPage, clientTestimonials.length]);
 
   return (
     <section className="min-h-[65vh] md:min-h-[70vh] lg:min-h-[60vh] flex flex-col justify-center py-20 lg:py-32 bg-[#E6FFE7]">
@@ -762,19 +642,17 @@ const ClientTestimonials = () => {
             ref={testimonialsRef}
             className="flex transition-transform duration-500 ease-in-out"
           >
-            {testimonials.map((t, i) => (
+            {clientTestimonials.map((t, i) => (
               <div
                 key={i}
                 className="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-4"
               >
                 <div
-                  className={`bg-white rounded-lg p-8 shadow-lg h-full ${ 
-                    t.isFeatured ? "border-2 border-[#4CAF4F]" : ""
-                  }`}
+                  className={`bg-white rounded-lg p-8 shadow-lg h-full`}
                 >
                   <div className="text-gray-500 text-5xl mb-4">“</div>
                   <p className="font-poppins italic text-gray-800 mb-4 text-base md:text-lg">
-                    {t.text}
+                    {t.testimonial}
                   </p>
                   <div className="flex text-yellow-400 mb-6">
                     {[...Array(5)].map((_, starIndex) =>
@@ -790,7 +668,7 @@ const ClientTestimonials = () => {
                   </div>
                   <div className="flex items-center">
                     <img
-                      src={t.img}
+                      src={`http://localhost:8000${t.image}`}
                       className="w-16 h-16 md:w-20 md:h-20 rounded-full mr-4 border"
                       alt={t.name}
                     />
@@ -884,26 +762,17 @@ const Training = () => {
 // Student Testimonials Component
 const StudentTestimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const studentTestimonials = [
-    {
-      name: "STUDENT NAME",
-      role: "3d&VFX",
-      text: "Very Good Place to Learn and Really Good Institute",
-      img: "src/assets/raghul.jpeg",
-    },
-    {
-      name: " Pavithran",
-      role: "3d&VFX",
-      text: "It's really amazing to learn in this institute",
-      img: "src/assets/pavithran.webp",
-    },
-    {
-      name: "Yaswanth",
-      role: "Grapich Designer",
-      text: "It's really good institute at vellore.",
-      img: "https://placehold.co/200x250/dddddd/444444?text=Student",
-    },
-  ];
+  const [studentTestimonials, setStudentTestimonials] = useState([]); // State for dynamic student testimonials
+
+  useEffect(() => {
+    axios.get("http://localhost:8000/api/students/")
+      .then((response) => {
+        setStudentTestimonials(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching student testimonials:", error);
+      });
+  }, []);
 
   const goToSlide = (index) => {
     setCurrentIndex(index);
@@ -934,21 +803,21 @@ const StudentTestimonials = () => {
                       “
                     </div>
                     <p className="relative z-10 text-gray-700 leading-relaxed text-base md:text-lg italic">
-                      {s.text}
+                      {s.testimonial}
                     </p>
                     <div className="mt-auto pt-6 relative z-10">
                       <h4 className="font-bold text-lg md:text-xl text-green-600">
                         {s.name}
                       </h4>
                       <p className="text-sm md:text-base text-gray-500">
-                        {s.role}
+                        {s.course}
                       </p>
                     </div>
                   </div>
                   <div className=" md:w-3/5 h-64 md:h-full rounded-2xl shadow-2xl -ml-0 md:-ml-12 order-1 md:order-2 mb-6 md:mb-0">
                     <img
-                      src={s.img}
-                      alt="Student photo"
+                      src={`${s.image}`}
+                      alt={s.name}
                       className="w-full h-full object-contain rounded-2xl"
                     />
                   </div>

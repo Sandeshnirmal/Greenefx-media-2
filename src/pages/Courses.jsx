@@ -10,381 +10,9 @@ import {
   faEnvelope,
   faMapMarkerAlt,
 } from "@fortawesome/free-solid-svg-icons";
+import axios from "axios"; // Import axios for API calls
 
-
-const courses = [
-  {
-    id: 1,
-    title: "Diploma in Multimedia Design & Ai Creativity",
-    heroImage: "/src/assets/hero1.webp",
-    shortDescription:
-      "Explore the future of design in our offline classes. Combine traditional multimedia skills with cutting-edge AI tools for stunning creative projects.",
-    longDescription:
-      "Master the Complete Creative Suite with our 6-month, career-focused training. This diploma program provides a unique, in-person learning experience at the intersection of multimedia design and artificial intelligence. In our state-of-the-art labs, you will master video production, 2D/3D animation, and graphic design, while also learning to leverage AI tools to enhance your creative workflow.",
-    tools: [
-      "Photoshop",
-      "After Effects",
-      "Premiere Pro",
-      "Audition",
-      "AI Tools",
-      "Canva",
-    ],
-    courseDuration: "6 Months",
-    courseBreakdown:
-      "4 Months Training + 1 Month Projects + 1 Month Internship",
-    courseModes: ["At Studio (Hands-on)", "Online (Live Interactive)"],
-    whyChoose: [
-      {
-        title: "Graphic Design with Photoshop",
-        details:
-          "Design professional graphics, posters, and social media creatives.",
-      },
-      {
-        title: "Motion Graphics with After Effects",
-        details: "Animate, add VFX, and create engaging motion visuals.",
-      },
-      {
-        title: "Video Editing with Premiere Pro",
-        details: "Edit short-form and long-form videos like a pro.",
-      },
-      {
-        title: "Audio Editing with Audition",
-        details: "Enhance sound quality for films, ads & social media content.",
-      },
-      {
-        title: "AI Tools for Creatives",
-        details: "Boost productivity with the latest generative AI tools.",
-      },
-    ],
-    careerOpportunities: [
-      "Graphic Designer / Creative Designer",
-      "Motion Graphics Artist",
-      "Video & Audio Editor",
-      "Social Media Content Creator",
-      "Digital Media Specialist",
-      "AI-Enabled Content Producer",
-    ],
-    courseHighlights: [
-      "Hands-on practical training with real-time projects",
-      "Portfolio development for jobs & freelancing",
-      "AI-driven workflow training for modern creatives",
-      "Internship & placement assistance",
-      "Industry-focused syllabus curated by professionals",
-    ],
-    idealFor: [
-      "College Students (Visual Communication, Arts & Science)",
-      "Aspiring Designers",
-      "YouTubers & Podcasters",
-      "Filmmakers & Video Editors",
-      "Content Creators & Influencers",
-      "Anyone looking to excel in today’s creative media industry",
-    ],
-    curriculum: [
-      {
-        month: 1,
-        topic: "Adobe Photoshop",
-        details: [
-          "Graphic Design & Digital Art",
-          "Photo Editing & Retouching",
-          "Posters, Flyers & Social Media Creatives",
-          "Branding & Marketing Materials",
-        ],
-      },
-      {
-        month: 2,
-        topic: "Adobe After Effects",
-        details: [
-          "Motion Graphics & Animations",
-          "Titles & Lower Thirds",
-          "Visual Effects Basics",
-          "Social Media Video Animations",
-        ],
-      },
-      {
-        month: 3,
-        topic: "Adobe Premiere Pro",
-        details: [
-          "Video Editing & Storytelling",
-          "Transitions & Effects",
-          "Multi-Cam & Audio Syncing",
-          "YouTube/Shorts & Film Editing",
-        ],
-      },
-      {
-        month: 4,
-        topic: "Add-On Tools",
-        details: [
-          "Canva – Quick & Professional Social Media Graphics",
-          "Adobe Audition – Audio Editing & Mixing",
-          "AI Tools – Creative Productivity with AI",
-        ],
-      },
-      {
-        month: 5,
-        topic: "Project Assignments",
-        details: [
-          "Real-Time Client-Style Projects",
-          "Short Film / Ad Video Production",
-          "Motion Graphics & Animated Posters",
-          "Portfolio Development",
-        ],
-      },
-      {
-        month: 6,
-        topic: "Internship / Industry Exposure",
-        details: [
-          "Work on Real Projects with Studios/Agencies",
-          "Industry Workflow & Best Practices",
-          "Finalize Professional Portfolio",
-          "Career Guidance (Job/Freelance)",
-        ],
-      },
-    ],
-    images: [
-      "https://i.imgur.com/8Q1ZQ5V.png",
-      "https://placehold.co/600x400/c084fc/4a5568?text=Multimedia+Projects",
-      "https://placehold.co/600x400/a855f7/4a5568?text=Expert+Guidance",
-    ],
-  },
-  {
-    id: 2,
-    title: "Diploma in Graphic Design & Print Media",
-    heroImage: "/src/assets/hero2.webp",
-    shortDescription:
-      "Master Photoshop, Illustrator, InDesign, & CorelDRAW in our comprehensive 6-month offline training program focused on the print and photo media industry.",
-    longDescription:
-      "This diploma offers complete, in-depth graphics design training for the print and photo media industries. Over six months, you will master the essential software suite including Photoshop, Illustrator, InDesign, and CorelDRAW through hands-on, practical learning in our state-of-the-art studio.",
-    tools: ["Photoshop", "Illustrator", "InDesign", "CorelDRAW"],
-    courseDuration: "6 Months",
-    courseBreakdown:
-      "4 Months Training + 1 Month Projects + 1 Month Internship",
-    courseModes: ["At Studio (Hands-on)", "Online (Live Interactive)"],
-    coreModules: [
-      {
-        title: "Adobe Photoshop",
-        details: [
-          "Image Editing, Retouching & Color Correction",
-          "Photo Manipulation & Creative Composites",
-          "Designing Posters, Banners & Print Ads",
-        ],
-      },
-      {
-        title: "Adobe Illustrator",
-        details: [
-          "Vector Graphics & Logo Design",
-          "Illustrations, Icons & Infographics",
-          "Branding & Creative Layouts",
-        ],
-      },
-      {
-        title: "Adobe InDesign",
-        details: [
-          "Page Layout & Publishing Design",
-          "Brochures, Magazines, Catalogues & Flyers",
-          "Print-Ready Files & Publishing Workflow",
-        ],
-      },
-      {
-        title: "CorelDRAW",
-        details: [
-          "Vector Design for Print Media",
-          "Business Cards, Packaging & Outdoor Media",
-          "Advanced Typography & Print Layouts",
-        ],
-      },
-    ],
-    careerOpportunities: [
-      "Graphic Designer (Print & Digital)",
-      "Creative Designer in Advertising Agencies",
-      "Designer in Photo Studios & Wedding Albums",
-      "Layout Artist in Publishing Houses & Magazines",
-      "Branding & Packaging Designer",
-      "Freelance Graphic Design Professional",
-    ],
-    courseHighlights: [
-      "In-depth Practical Training",
-      "Real-Time Project Assignments",
-      "Print Industry-Focused Curriculum",
-      "Internship & Career Guidance",
-      "Portfolio Development for Jobs & Freelance",
-    ],
-    idealFor: [
-      "Students from Arts, Visual Communication & Printing Technology",
-      "Aspiring Graphic Designers",
-      "Photo Studio Professionals & Wedding Album Designers",
-      "Freelancers looking to enter the design industry",
-      "Anyone passionate about Print & Publishing Design",
-    ],
-    curriculum: [
-      {
-        month: 1,
-        topic: "Adobe Photoshop",
-        details: [
-          "Image Editing & Retouching",
-          "Color Correction & Enhancements",
-          "Poster & Banner Designing",
-          "Creative Photo Manipulation",
-        ],
-      },
-      {
-        month: 2,
-        topic: "CorelDRAW",
-        details: [
-          "Vector Artwork & Illustration",
-          "Logo & Branding Design",
-          "Print Media Layouts (Business Cards, Packaging, Outdoor Media)",
-          "Typography & Layouts",
-        ],
-      },
-      {
-        month: 3,
-        topic: "Adobe Illustrator",
-        details: [
-          "Advanced Vector Design",
-          "Logos, Icons & Infographics",
-          "Branding & Creative Layouts",
-          "Illustration for Print & Digital",
-        ],
-      },
-      {
-        month: 4,
-        topic: "Adobe InDesign",
-        details: [
-          "Page Layout & Publishing Design",
-          "Brochures, Flyers & Catalogues",
-          "Magazine & Book Layouts",
-          "Preparing Print-Ready Files",
-        ],
-      },
-      {
-        month: 5,
-        topic: "Project Assignments",
-        details: [
-          "Real-Time Client-Based Projects",
-          "Print Campaigns (Brochures, Posters, Packaging)",
-          "Photo Studio Album Design",
-          "Portfolio Development",
-        ],
-      },
-      {
-        month: 6,
-        topic: "Internship / Industry Exposure",
-        details: [
-          "Work with Real-World Projects",
-          "Hands-on Industry Practices",
-          "Professional Portfolio Finalization",
-          "Placement / Freelance Guidance",
-        ],
-      },
-    ],
-    images: [
-      "https://placehold.co/1200x400/fca5a5/4a5568?text=Graphic+Design",
-      "https://placehold.co/600x400/f87171/4a5568?text=Adobe+Suite+Mastery",
-      "https://placehold.co/600x400/ef4444/4a5568?text=Portfolio+Building",
-    ],
-  },
-  {
-    id: 3,
-    title: "Diploma in Computer Application",
-    heroImage: "src/assets/hero3.webp",
-    shortDescription:
-      "A comprehensive 6-month course covering computer fundamentals, MS Office, web design, and the latest AI tools to build a strong foundation in IT.",
-    longDescription:
-      "This 6-month diploma program is designed to provide a robust foundation in computer applications. Students will learn everything from the basics of computer hardware and software to mastering the complete Microsoft Office suite. The curriculum also includes web design with HTML & Wordpress, and an introduction to modern Internet & AI tools, preparing students for various entry-level IT roles.",
-    tools: ["MS Office Suite", "Windows OS", "HTML", "Wordpress", "AI Tools"],
-    courseDuration: "6 Months",
-    courseBreakdown: "5 Months Training + 1 Month Project",
-    courseModes: ["At Studio (Hands-on)", "Online (Live Interactive)"],
-    careerOpportunities: [
-      "Office Administrator",
-      "Data Entry Operator",
-      "IT Support Assistant",
-      "Junior Web Designer",
-      "Computer Operator",
-      "Front Office Executive",
-    ],
-    courseHighlights: [
-      "Comprehensive curriculum from basics to web design",
-      "Practical training on Microsoft Office Suite",
-      "Hands-on project work to build a portfolio",
-      "Introduction to modern AI and Internet tools",
-      "Career guidance and placement assistance",
-    ],
-    idealFor: [
-      "10th/12th Pass Students",
-      "College Students from any stream",
-      "Individuals seeking computer literacy for office jobs",
-      "Beginners starting their career in the IT field",
-    ],
-    curriculum: [
-      {
-        month: 1,
-        topic: "Fundamentals & Operating System",
-        details: [
-          "History & Generations of Computers",
-          "Hardware, Software, I/O Devices",
-          "Windows OS Management",
-          "File & Folder organization",
-        ],
-      },
-      {
-        month: 2,
-        topic: "Microsoft Word & PowerPoint",
-        details: [
-          "Document Creation & Formatting",
-          "Using Tables, Images, and Mail Merge",
-          "Creating Professional Presentations",
-          "Animations, Transitions, and Slide Shows",
-        ],
-      },
-      {
-        month: 3,
-        topic: "Microsoft Excel & Access",
-        details: [
-          "Worksheet & Workbook Management",
-          "Formulas, Functions, Charts & Graphs",
-          "Data Sorting, Filtering & Pivot Tables",
-          "Introduction to Database with MS Access",
-        ],
-      },
-      {
-        month: 4,
-        topic: "Internet & AI Tools",
-        details: [
-          "Web Browsing & Search Engines",
-          "Email Management with Gmail",
-          "Introduction to AI Tools like ChatGPT & Google Gemini",
-          "Using AI for Productivity",
-        ],
-      },
-      {
-        month: 5,
-        topic: "HTML & Wordpress",
-        details: [
-          "Basics of HTML for Webpages",
-          "Using Tags for Text, Images, and Links",
-          "Creating Lists, Tables, and Forms",
-          "Introduction to Wordpress CMS for website building",
-        ],
-      },
-      {
-        month: 6,
-        topic: "Final Project Work",
-        details: [
-          "Develop an office report using Word & Excel",
-          "Create a business presentation with PowerPoint",
-          "Build a personal portfolio website using HTML",
-          "Showcase practical skills learned during the course",
-        ],
-      },
-    ],
-    images: [
-      "https://placehold.co/1200x400/a7f3d0/4a5568?text=Computer+Applications",
-      "https://placehold.co/600x400/86efac/4a5568?text=MS+Office+Suite",
-      "https://placehold.co/600x400/bef264/4a5568?text=Web+Design+Basics",
-    ],
-  },
-];
+const BASE_API_URL = "http://localhost:8000/api/"; // Adjust if your Django backend runs on a different port/host
 
 // --- COMPONENTS ---
 //Navbar Component
@@ -754,9 +382,13 @@ const CourseCard = ({ course, onCourseSelect }) => (
   <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200/80 transform hover:-translate-y-2 transition-all duration-300 flex flex-col">
     <div className="relative">
       <img
-        src={course.images[1]}
+        src={course.images[1] ? `http://localhost:8000${course.images[1]}` : "https://placehold.co/600x400/e2e8f0/333333?text=Course+Image"}
         alt={course.title}
         className="h-48 w-full object-cover"
+        onError={(e) => {
+          e.target.onerror = null;
+          e.target.src = "https://placehold.co/600x400/e2e8f0/333333?text=Course+Image";
+        }}
       />
       <div className="absolute top-0 right-0 bg-green-500 text-white px-3 py-1 m-2 rounded-md text-sm font-semibold">
         Best Seller
@@ -767,12 +399,12 @@ const CourseCard = ({ course, onCourseSelect }) => (
         {course.title}
       </h3>
       <p className="text-gray-600 text-sm mb-4 line-clamp-4">
-        {course.shortDescription}
+        {course.short_description}
       </p>
     </div>
     <div className="p-6 pt-0">
       <button
-        onClick={() => onCourseSelect(course.id)}
+        onClick={() => onCourseSelect(course.slug)}
         className="w-full bg-green-500 text-white font-semibold py-3 rounded-lg hover:bg-green-600 transition-colors duration-300"
       >
         Learn More
@@ -781,7 +413,7 @@ const CourseCard = ({ course, onCourseSelect }) => (
   </div>
 );
 
-const CourseListPage = ({ onCourseSelect }) => (
+const CourseListPage = ({ courses, onCourseSelect }) => (
   <div>
     <HeroSection />
     <main className="py-16 sm:py-24 bg-gray-50">
@@ -797,7 +429,7 @@ const CourseListPage = ({ onCourseSelect }) => (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
           {courses.map((course) => (
             <CourseCard
-              key={course.id}
+              key={course.slug}
               course={course}
               onCourseSelect={onCourseSelect}
             />
@@ -860,9 +492,7 @@ const CourseBanner = () => (
   </div>
 );
 
-const CourseDetailPage = ({ courseId, onBack }) => {
-  const course = courses.find((c) => c.id === courseId);
-
+const CourseDetailPage = ({ course, onBack }) => {
   if (!course) {
     return (
       <div className="text-center py-20">
@@ -878,10 +508,10 @@ const CourseDetailPage = ({ courseId, onBack }) => {
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-gray-50 pt-24 min-h-screen"> {/* Added pt-24 and min-h-screen for layout */}
       <div
         className="relative h-90 md:h-120 bg-cover bg-center"
-        style={{ backgroundImage: `url(${course.heroImage})` }}
+        style={{ backgroundImage: `url(${course.hero_image ? `http://localhost:8000${course.hero_image}` : "https://placehold.co/1200x400/e2e8f0/333333?text=Hero+Image"})` }}
       >
         <div className="absolute inset-0  flex items-center justify-center">
           
@@ -915,10 +545,10 @@ const CourseDetailPage = ({ courseId, onBack }) => {
               About The Course
             </h2>
             <p className="text-gray-600 leading-relaxed mb-6">
-              {course.longDescription}
+              {course.long_description}
             </p>
 
-            {course.tools && (
+            {course.tools && course.tools.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-8">
                 {course.tools.map((tool) => (
                   <span
@@ -931,19 +561,19 @@ const CourseDetailPage = ({ courseId, onBack }) => {
               </div>
             )}
 
-            {course.whyChoose && (
+            {course.why_choose && course.why_choose.length > 0 && (
               <>
                 <Section title="🌟 Why Choose This Course?">
                   <div className="space-y-4">
-                    {course.whyChoose.map((item) => (
+                    {course.why_choose.map((item, index) => (
                       <div
-                        key={item.title}
+                        key={item.heading || index}
                         className="bg-gray-50 p-4 rounded-lg border-l-4 border-green-400"
                       >
                         <h4 className="font-semibold text-gray-800">
-                          {item.title}
+                          {item.heading}
                         </h4>
-                        <p className="text-gray-600 mt-1">{item.details}</p>
+                        <p className="text-gray-600 mt-1">{item.description}</p>
                       </div>
                     ))}
                   </div>
@@ -952,24 +582,19 @@ const CourseDetailPage = ({ courseId, onBack }) => {
               </>
             )}
 
-            {course.coreModules && (
+            {course.core_modules && course.core_modules.length > 0 && (
               <>
                 <Section title="🌟 Core Training Modules">
                   <div className="grid md:grid-cols-2 gap-6">
-                    {course.coreModules.map((item) => (
+                    {course.core_modules.map((item, index) => (
                       <div
-                        key={item.title}
+                        key={index}
                         className="bg-gray-50 p-5 rounded-lg border-l-4 border-cyan-400"
                       >
-                        <h4 className="font-semibold text-gray-800 text-lg mb-2">
-                          {item.title}
-                        </h4>
-                        <ul className="list-disc list-inside text-gray-600 space-y-1 text-sm">
-                          {item.details.map((detail) => (
-                            <li key={detail}>{detail}</li>
-                          ))}
-                        </ul>
-                      </div>
+                          <h4 className="font-semibold text-gray-800 text-lg mb-2">
+                            {item}
+                          </h4>
+                        </div>
                     ))}
                   </div>
                 </Section>
@@ -977,29 +602,29 @@ const CourseDetailPage = ({ courseId, onBack }) => {
               </>
             )}
 
-            {course.curriculum && course.curriculum[0].month && (
+            {course.curriculum && course.curriculum.length > 0 && (
               <>
-                <Section title={`📅 Course Roadmap – ${course.courseDuration}`}>
+                <Section title={`📅 Course Roadmap – ${course.course_duration}`}>
                   <div className="relative border-l-2 border-green-200 pl-4">
                     {course.curriculum.map((item, index) => (
                       <div
-                        key={item.month}
+                        key={item.module_name || index}
                         className={`relative mb-10 ml-4 sm:ml-6 ${ 
                           index === course.curriculum.length - 1 ? "mb-0" : "" 
                         }`}
                       >
                         <span className="absolute -left-[2.7rem] sm:-left-[3.2rem] flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-full ring-4 sm:ring-8 ring-white">
                           <span className="font-bold text-green-700 text-sm sm:text-base">
-                            M{item.month}
+                            M{index + 1}
                           </span>
                         </span>
                         <div className="p-4 sm:p-5 bg-white border border-gray-200/80 rounded-lg shadow-sm ml-4 sm:ml-4 transform hover:scale-[1.02] transition-transform duration-300">
                           <h4 className="font-semibold text-md sm:text-lg text-gray-800 mb-2">
-                            {item.topic}
+                            {item.module_name}
                           </h4>
                           <ul className="list-disc list-inside text-gray-600 space-y-1 text-sm">
-                            {item.details.map((detail) => (
-                              <li key={detail}>{detail}</li>
+                            {item.topics && Array.isArray(item.topics) && item.topics.map((topic) => (
+                              <li key={topic}>{topic}</li>
                             ))}
                           </ul>
                         </div>
@@ -1011,30 +636,30 @@ const CourseDetailPage = ({ courseId, onBack }) => {
               </>
             )}
 
-            {course.careerOpportunities && (
+            {course.career_opportunities && course.career_opportunities.length > 0 && (
               <Section title="🚀 Career Opportunities">
                 <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
-                  {course.careerOpportunities.map((item) => (
+                  {course.career_opportunities.map((item) => (
                     <CheckListItem key={item}>{item}</CheckListItem>
                   ))}
                 </ul>
               </Section>
             )}
 
-            {course.courseHighlights && (
+            {course.course_highlights && course.course_highlights.length > 0 && (
               <Section title="✨ Course Highlights">
                 <ul className="space-y-3">
-                  {course.courseHighlights.map((item) => (
-                    <CheckListItem key={item}>{item}</CheckListItem>
+                  {course.course_highlights.map((item, index) => (
+                    <CheckListItem key={item || index}>{item}</CheckListItem>
                   ))}
                 </ul>
               </Section>
             )}
 
-            {course.idealFor && (
+            {course.ideal_for && course.ideal_for.length > 0 && (
               <Section title="💡 Ideal For">
                 <ul className="space-y-3">
-                  {course.idealFor.map((item) => (
+                  {course.ideal_for.map((item) => (
                     <CheckListItem key={item}>{item}</CheckListItem>
                   ))}
                 </ul>
@@ -1047,25 +672,29 @@ const CourseDetailPage = ({ courseId, onBack }) => {
               <div className="bg-gray-50 border border-gray-200 rounded-lg shadow-sm">
                 <div className="p-6">
                   <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-4">
-                    {course.courseDuration
+                    {course.course_duration
                       ? "Course Overview"
                       : "Service Overview"}
                   </h3>
                   <div className="grid grid-cols-2 gap-2 mb-4">
-                    {course.images.slice(1).map((img, index) => (
+                    {course.images && course.images.slice(1).map((img, index) => (
                       <img
                         key={index}
-                        src={img}
+                        src={img ? `http://localhost:8000${img}` : `https://placehold.co/600x400/e2e8f0/333333?text=Image+${index + 2}`}
                         alt={`${course.title} preview ${index + 2}`}
                         className="rounded-md object-cover w-full h-24"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = `https://placehold.co/600x400/e2e8f0/333333?text=Image+${index + 2}`;
+                        }}
                       />
                     ))}
-                    {course.images.length === 3 && (
+                    {course.images && course.images.length === 3 && (
                       <div className="rounded-md object-cover w-full h-24 bg-gray-200 flex items-center justify-center text-gray-500 text-sm col-span-2">
                         More+
                       </div>
                     )}
-                    {course.images.length > 3 && (
+                    {course.images && course.images.length > 3 && (
                       <div className="rounded-md object-cover w-full h-24 bg-gray-200 flex items-center justify-center text-gray-500 text-sm">
                         More+
                       </div>
@@ -1073,33 +702,33 @@ const CourseDetailPage = ({ courseId, onBack }) => {
                   </div>
 
                   <div className="border-t border-gray-200 pt-4 space-y-3 text-sm">
-                    {course.courseDuration && (
+                    {course.course_duration && (
                       <div className="grid grid-cols-2 items-center">
                         <span className="font-semibold text-gray-700">
                           Duration
                         </span>
                         <span className="text-gray-800 font-medium text-right">
-                          {course.courseDuration}
+                          {course.course_duration}
                         </span>
                       </div>
                     )}
-                    {course.courseBreakdown && (
+                    {course.course_breakdown && (
                       <div className="grid grid-cols-2 items-center">
                         <span className="font-semibold text-gray-700">
                           Pacing
                         </span>
                         <span className="text-gray-600 text-right">
-                          {course.courseBreakdown}
+                          {course.course_breakdown}
                         </span>
                       </div>
                     )}
-                    {course.courseModes && (
+                    {course.course_modes && course.course_modes.length > 0 && (
                       <div className="grid grid-cols-2 items-center">
                         <span className="font-semibold text-gray-700">
                           Mode
                         </span>
                         <span className="text-gray-600 text-right">
-                          {course.courseModes.join(" / ")}
+                          {course.course_modes.join(" / ")}
                         </span>
                       </div>
                     )}
@@ -1107,7 +736,7 @@ const CourseDetailPage = ({ courseId, onBack }) => {
                 </div>
                 <div className="bg-gray-100 px-6 py-4 rounded-b-lg">
                   <button className="w-full bg-green-500 text-white font-bold py-3 rounded-lg hover:bg-green-600 transition-transform transform hover:scale-105 shadow-lg shadow-green-500/20">
-                    {course.courseDuration ? "Enroll Now" : "Get a Quote"}
+                    {course.course_duration ? "Enroll Now" : "Get a Quote"}
                   </button>
                 </div>
               </div>
@@ -1235,25 +864,54 @@ const Footer = () => (
 // --- MAIN APP ---
 
 export default function App() {
-  const [selectedCourseId, setSelectedCourseId] = useState(null);
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [selectedCourseSlug, setSelectedCourseSlug] = useState(null);
 
-  const handleCourseSelect = (courseId) => {
-    setSelectedCourseId(courseId);
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const response = await axios.get(`${BASE_API_URL}courses/`);
+        setCourses(response.data);
+      } catch (err) {
+        console.error("Error fetching courses:", err);
+        setError("Failed to load courses.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchCourses();
+  }, []);
+
+  const handleCourseSelect = (slug) => {
+    setSelectedCourseSlug(slug);
     window.scrollTo(0, 0);
   };
 
   const handleBack = () => {
-    setSelectedCourseId(null);
+    setSelectedCourseSlug(null);
     window.scrollTo(0, 0);
   };
+
+  const selectedCourse = courses.find((c) => c.slug === selectedCourseSlug);
+
+  useEffect(() => {
+    if (selectedCourse) {
+      console.log("Selected Course Data:", selectedCourse);
+    }
+  }, [selectedCourse]);
+
+  if (loading) return <div className="text-center py-20">Loading courses...</div>;
+  if (error) return <div className="text-center py-20 text-red-500">{error}</div>;
 
   return (
     <div className="bg-gray-50 min-h-screen">
       <Navbar />
-      {selectedCourseId ? (
-        <CourseDetailPage courseId={selectedCourseId} onBack={handleBack} />
+      {selectedCourseSlug ? (
+        <CourseDetailPage course={selectedCourse} onBack={handleBack} />
       ) : (
-        <CourseListPage onCourseSelect={handleCourseSelect} />
+        <CourseListPage courses={courses} onCourseSelect={handleCourseSelect} />
       )}
       <Footer />
     </div>

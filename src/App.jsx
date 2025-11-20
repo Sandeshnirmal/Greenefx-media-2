@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Link, Navigate } from "react-ro
 import Homepage from "./pages/Home.jsx";
 import Course from "./pages/Courses.jsx";
 import Service from "./pages/Service.jsx";
+import ServiceDetail from "./pages/ServiceDetail.jsx";
 import PortfolioPage from "./pages/Service1.jsx";
 import Service2 from "./pages/Service2.jsx";
 import GraphicDesign from "./pages/Service3.jsx";
@@ -26,6 +27,7 @@ function App() {
         />
         <Route
           path="/services" element={<Service />} />
+        <Route path="/services/:id" element={<ServiceDetail />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/creative_add" element={<Service2 />} />
         <Route path="/graphic_design" element={<GraphicDesign />} />
