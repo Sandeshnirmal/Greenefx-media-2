@@ -1,143 +1,12 @@
 import React, { useState, useEffect } from "react";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 // FAKE ICONS FOR DEMONSTRATION - In a real app, you would import these from a library like react-icons
 const FaChevronLeft = () => <i className="fas fa-chevron-left"></i>;
 const FaChevronRight = () => <i className="fas fa-chevron-right"></i>;
 const FaArrowRight = () => <i className="fas fa-arrow-right-long"></i>;
 const FaSearch = () => <i className="fas fa-search"></i>;
-
-// Navbar Component (Adapted for a single-page context)
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  // Since this is only the blog page, the navbar is always white.
-  const navClasses = `sticky top-0 z-50 bg-white shadow-md`;
-  const textClasses = `text-black`;
-  const buttonClasses = `border-green-500 text-green-500 hover:bg-green-500 hover:text-white`;
-  const logoSrc = "/assets/greens-logo-dark.png";
-
-  return (
-    <nav className={navClasses}>
-      <div className="container mx-auto px-4 sm:px-6 py-4">
-        <div className="flex justify-between items-center">
-          <div className="flex-shrink-0">
-            <a href="/" className="cursor-pointer">
-              <img
-                src={logoSrc}
-                alt="Greens Logo"
-                className="h-10 sm:h-12 transition-all duration-300"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src =
-                    "https://placehold.co/150x50/transparent/333333?text=Logo";
-                }}
-              />
-            </a>
-          </div>
-          <ul
-            className={`hidden md:flex items-center space-x-8 font-semibold ${textClasses}`}
-          >
-            <li>
-              <a href="/" className="hover:opacity-75 transition-opacity">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:opacity-75 transition-opacity">
-                Training
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:opacity-75 transition-opacity">
-                Services
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:opacity-75 transition-opacity">
-                Career
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                className="text-green-500 font-bold transition-opacity cursor-pointer"
-              >
-                Blog
-              </a>
-            </li>
-          </ul>
-          <a
-            href="#"
-            className={`hidden md:block bg-transparent border-2 rounded-lg px-6 py-2 font-semibold transition-all duration-300 ${buttonClasses}`}
-          >
-            Enquire Now
-          </a>
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-black focus:outline-none"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h16m-7 6h7"
-                ></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-        {isMenuOpen && (
-          <div className="md:hidden mt-4 rounded-md bg-white">
-            <ul
-              className={`flex flex-col items-center space-y-4 font-semibold py-4 ${textClasses}`}
-            >
-              <li>
-                <a href="/" className="hover:opacity-75">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  Training
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  Career
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-green-500 font-bold">
-                  Blog
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className={`block rounded-lg px-6 py-2 font-semibold ${buttonClasses}`}
-                >
-                  Enquire Now
-                </a>
-              </li>
-            </ul>
-          </div>
-        )}
-      </div>
-    </nav>
-  );
-};
 
 // --- BLOG PAGE COMPONENTS & DATA ---
 
@@ -304,107 +173,7 @@ const SidebarWidget = ({ title, children }) => (
   </div>
 );
 
-const Footer = () => (
-  <footer className="bg-[#4CAF4F] text-white pt-16 pb-8">
-    <div className="container mx-auto px-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-        <div className="col-span-1 md:col-span-2 lg:col-span-1">
-          <h4 className="font-bold text-lg mb-4">Reach us</h4>
-          <div className="space-y-4">
-            <div className="flex items-center">
-              <i className="fas fa-phone-alt mr-3"></i>
-              <span>+91 9840289462</span>
-            </div>
-            <div className="flex items-center">
-              <i className="fas fa-envelope mr-3"></i>
-              <span>greenefx.media@gmail.com</span>
-            </div>
-            <div className="flex items-start">
-              <i className="fas fa-map-marker-alt mr-3 mt-1"></i>
-              <span>
-                #508, 1st Floor R.T.O Road, Sathuvachari Vellore-632009
-              </span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <h4 className="font-bold text-lg mb-4">Company</h4>
-          <ul className="space-y-2">
-            <li>
-              <a href="#" className="hover:underline">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold text-lg mb-4">Legal</h4>
-          <ul className="space-y-2">
-            <li>
-              <a href="#" className="hover:underline">
-                Privacy Policy
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Terms & Services
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Terms of Use
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold text-lg mb-4">Quick Links</h4>
-          <ul className="space-y-2">
-            <li>
-              <a href="#" className="hover:underline">
-                Downloads
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Forum
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div className="col-span-1 md:col-span-2 lg:col-span-1">
-          <div className="bg-gray-800 p-6 rounded-lg">
-            <h4 className="font-bold text-lg mb-4">Join Our YOUTUBE CHANNEL</h4>
-            <div className="flex">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="w-full bg-gray-700 text-white px-3 py-2 rounded-l-md focus:outline-none"
-              />
-              <button className="bg-gray-600 px-4 rounded-r-md hover:bg-gray-500">
-                Subscribe
-              </button>
-            </div>
-            <p className="text-xs text-gray-400 mt-4">
-              * Will send you weekly updates for your better business
-              improvement.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="border-t border-white/20 mt-12 pt-6 text-center text-sm">
-        <p>Copyright © 2025 GreenEFX . All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-);
-
-const BlogPage = ({ navigateTo }) => {
+const BlogPage = ({ navigateTo, theme }) => {
   const [selectedPost, setSelectedPost] = useState(null);
   const featuredPost = blogPosts.find((p) => p.featured);
   const otherPosts = blogPosts.filter((p) => !p.featured);
@@ -416,7 +185,7 @@ const BlogPage = ({ navigateTo }) => {
 
   return (
     <>
-      <Navbar navigateTo={navigateTo} />
+      <Navbar navigateTo={navigateTo} theme={theme} />
       <div className="pt-24 bg-gray-50">
         <div className="container mx-auto px-6 py-12">
           <header className="text-center mb-16">
@@ -520,9 +289,9 @@ export default function blog() {
 
   // In a real app, you would use a router. For this environment, we'll simulate page changes.
   // For now, only the blog page is fully implemented. A real Homepage component would be needed.
-  const Homepage = ({ navigateTo }) => (
+  const Homepage = ({ navigateTo, theme }) => (
     <div>
-      <Navbar navigateTo={navigateTo} />
+      <Navbar navigateTo={navigateTo} theme={theme} />
       <div className="pt-24 text-center">
         <h1 className="text-4xl font-bold">Homepage Placeholder</h1>
         <p className="mt-4">
@@ -534,8 +303,8 @@ export default function blog() {
 
   return (
     <>
-      {currentPage === "home" && <Homepage navigateTo={navigateTo} />}
-      {currentPage === "blog" && <BlogPage navigateTo={navigateTo} />}
+      {currentPage === "home" && <Homepage navigateTo={navigateTo} theme="dark" />}
+      {currentPage === "blog" && <BlogPage navigateTo={navigateTo} theme="light" />}
     </>
   );
 }

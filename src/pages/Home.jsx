@@ -30,6 +30,8 @@ import {
   faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
 
 // Helper Components
@@ -59,164 +61,24 @@ const SectionTitle = ({ children }) => (
 );
 
 //Navbar Component
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [navState, setNavState] = useState({ visible: true, top: true });
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const visible = lastScrollY > currentScrollY || currentScrollY < 10;
-      const top = currentScrollY < 50;
-
-      setNavState({ visible, top });
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navClasses = `fixed top-0 left-0 right-0 z-50 duration-300 ${ 
-    navState.visible ? "translate-y-0" : "-translate-y-full" 
-  } ${ 
-    navState.top ? "bg-transparent text-white" : "bg-white text-black shadow-md" 
-  }`;
-  const textClasses = navState.top ? "text-white" : "text-black";
-  const buttonClasses = navState.top
-    ? "border-white-500 text-white-500 hover:border-green-500 hover:bg-green-500 hover:text-white"
-    : "border-green-500 text-green-500 hover:bg-green-500 hover:text-white";
-  const mobileMenuButtonClasses = navState.top ? "text-white" : "text-black";
+const AnimatedSection = ({ children }) => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
 
   return (
-    <nav className={navClasses}>
-      <div className=" mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="ml-[5%] mr-[7%] flex justify-evenly items-center ">
-          <div className="flex-shrink-0 ">
-            <img
-              src="src/assets/Gefx_logo.webp"
-              alt="Greens Logo"
-              className="h-[5vw] md:h-[4vw] w-auto transition-all duration-300"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src =
-                  "https://placehold.co/150x50/transparent/333333?text=Logo";
-              }}
-            />
-          </div>
-          <ul
-            className={`hidden md:flex items-center text-[1.3vw] lg:space-x-10 font-semibold ${textClasses}`}
-          >
-            <li>
-              <a href="#about" className="hover:opacity-75 transition-opacity">
-                About
-              </a>
-            </li>
-           
-            <li>
-              <Link to="/services" className="hover:opacity-75">
-                Service
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/Courses"
-                className="hover:opacity-75 transition-opacity"
-              >
-                Training
-              </Link>
-            </li>
-            <li>
-              <a href="#career" className="hover:opacity-75 transition-opacity">
-                Career
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:opacity-75 transition-opacity">
-                Blog
-              </a>
-            </li>
-          </ul>
-          <a
-            href="#contact"
-            className={`hidden md:block bg-transparent border-2 rounded-lg text-base px-6 lg:px-8 py-2 lg:py-3 font-semibold transition-all duration-300  ${buttonClasses}`}
-          >
-            Enquire Now
-          </a>
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className={`${mobileMenuButtonClasses} focus:outline-none`}
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d={
-                    isMenuOpen
-                      ? "M6 18L18 6M6 6l12 12"
-                      : "M4 6h16M4 12h16m-7 6h7"
-                  }
-                ></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-        {isMenuOpen && (
-          <div
-            className={`md:hidden mt-4 rounded-md ${
-              navState.top ? "bg-black/20 backdrop-blur-sm" : "bg-white"
-            }`}
-          >
-            <ul
-              className={`flex flex-col items-center space-y-4 font-semibold py-4 ${textClasses}`}
-            >
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="Course.jsx" className="hover:opacity-75">
-                  Training
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href="#career" className="hover:opacity-75">
-                  Career
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  Blog
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className={`block rounded-lg px-6 py-2 font-semibold ${buttonClasses}`}
-                >
-                  Enquire Now
-                </a>
-              </li>
-            </ul>
-          </div>
-        )}
-      </div>
-    </nav>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 50 }}
+      transition={{ duration: 0.8 }}
+    >
+      {children}
+    </motion.div>
   );
 };
 
@@ -336,7 +198,12 @@ const HeroCarousel = () => {
         {heroSlides.map((slide, index) => (
           <div key={index} className="flex-shrink-0 w-full snap-center h-full">
             <div className="ml-0 md:ml-[10vw] mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center h-full">
-              <div className="w-full md:w-1/2 xl:w-2/3 text-center md:text-left z-10">
+              <motion.div
+                className="w-full md:w-1/2 xl:w-2/3 text-center md:text-left z-10"
+                initial={{ opacity: 0, x: -100 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1 }}
+              >
                 <h1
                   className={`font-poppins font-[1000] text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl ${slide.color} tracking-wider mb-6`}
                   style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.5)" }}
@@ -348,7 +215,7 @@ const HeroCarousel = () => {
                     <CheckmarkListItem key={i}>{feature}</CheckmarkListItem>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             </div>
           </div>
         ))}
@@ -402,40 +269,59 @@ const Hero = () => (
 
 // About Us Component
 const AboutUs = () => (
-  <section id="about" className="min-h-[80vh] md:min-h-[70vh] lg:min-h-[60vh] flex items-center py-20 lg:py-32">
-    <div className="container mx-auto px-6 lg:px-8">
+  <section
+    id="about"
+    className="min-h-[80vh] md:min-h-[70vh] lg:min-h-[60vh] flex items-center py-20 lg:py-32"
+  >
+    <div className="container xl:w-[90%] mx-auto px-6 lg:px-8">
       <SectionTitle>ABOUT US</SectionTitle>
       <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
-        <div className="w-full md:w-5/12">
+        <motion.div
+          className="w-full md:w-5/12"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+        >
           <img
             src="src/assets/about.webp"
             alt="Web & Graphics designing course illustration"
             className="w-full rounded-lg "
           />
-        </div>
-        <div className="w-full md:w-7/12 text-lg md:text-xl leading-relaxed">
-          <p className="mb-6">
-            At Greenefx Media, creativity meets technology to craft powerful
-            visual stories and impactful digital experiences. We are a
-            full-service media and design company specializing in 3D Animation,
-            VFX, Creative Advertising, Digital Marketing, Web Design &
-            Development, and Branding Solutions.
+        </motion.div>
+        <motion.div
+          className="w-full md:w-7/12 text-lg md:text-xl leading-relaxed"
+          initial={{ opacity: 0, x: 100 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <p className="mt-6">
+            Green EFX Media is a creative production company specializing in
+            Corporate Videos, Promotional Films, Advertisements, Social Media
+            Campaigns, 3D Animation, Visual Effects (VFX), 3D Medical Animation,
+            and Explainer Videos.
           </p>
           <p>
-               Our mission is simple – to transform ideas into powerful visuals and
-            digital strategies that inspire, educate, and engage audiences. With
-            a passionate team of designers, animators, marketers, and
-            developers, we bring imagination to life while helping businesses
-            grow in the digital space. <br />
+            Founded in 2007 as a multimedia training institute, we have evolved
+            into a professional creative agency delivering complete visual
+            communication and digital content solutions.
             <br />
-            At Greenefx Media, we don’t just create
-            designs or strategies – we create experiences that connect and
-            deliver impact. <br />
-            Driven by passion, powered by innovation, and
-            trusted by our clients – we are your partner in shaping ideas into
-            reality.
+            <br />
+            At Green EFX Media, creativity meets technology to craft compelling
+            stories that engage audiences and elevate brand identity. Our
+            skilled team blends innovation, design, and strategy to produce
+            high-quality visuals — from corporate and promotional videos to
+            advanced 3D and medical animations.
+            <br /> <br />
+            We serve as a one-stop creative partner for brands, businesses, and
+            institutions seeking impactful digital storytelling. Whether it’s a
+            product launch, corporate presentation, educational visual, or
+            social media campaign — we bring ideas to life with precision and
+            creativity. <br />
+            <br />
+            Driven by passion and professionalism, Green EFX Media continues to
+            redefine the boundaries of visual excellence.
           </p>
-        </div>
+        </motion.div>
       </div>
     </div>
   </section>
@@ -493,7 +379,7 @@ const Services = () => {
   return (
     <section
       id="services"
-      className="min-h-[80vh] flex flex-col justify-center py-20 lg:py-32 bg-gradient-to-br from-green-50 to-emerald-100"
+      className="min-h-[75h] flex flex-col justify-center py-10 lg:py-12 bg-gradient-to-br from-green-50 to-emerald-100"
     >
       <style>
         {`
@@ -507,15 +393,19 @@ const Services = () => {
         `}
       </style>
       <SectionTitle>Our Services</SectionTitle>
-      <div className=" container mt-10 mx-auto px-6 lg:px-8 relative">
+      <div className=" container mt-4 xl:w-[90%] mx-auto px-6 lg:px-4 relative">
         <div
           ref={carouselRef}
           className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar -mx-2 gap-4"
         >
           {serviceCards.map((card, index) => (
-            <div
+            <motion.div
               key={index}
               className="flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 xl:w-1/3 snap-center px-2"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.2 }}
+              viewport={{ once: true }}
             >
               <div className="group bg-white/60 backdrop-blur-lg rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col text-center p-8 transform hover:-translate-y-2 min-h-[480px] md:min-h-[520px] ">
                 <div
@@ -543,7 +433,7 @@ const Services = () => {
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
         <button
@@ -571,7 +461,7 @@ const OurClients = () => {
     if (carouselRef.current) {
       const scrollAmount = carouselRef.current.querySelector("div").clientWidth;
       carouselRef.current.scrollBy({
-        left: scrollAmount * direction,
+        left: scrollAmount * direction * 5,
         behavior: "smooth",
       });
     }
@@ -582,7 +472,7 @@ const OurClients = () => {
     if (!carousel) return;
 
     const interval = setInterval(() => {
-      if (carousel.scrollLeft >= carousel.scrollWidth / 4) {
+      if (carousel.scrollLeft >= carousel.scrollWidth / 2) {
         carousel.scrollTo({ left: 0, behavior: "auto" });
       } else {
         scroll(1);
@@ -626,40 +516,47 @@ const OurClients = () => {
   const duplicatedClients = [...clientLogos, ...clientLogos];
 
   return (
-    <section className="py-16 lg:py-24 bg-gray-50">
-      <div className="container mx-auto px-6 lg:px-8">
+    <section className="py-16 lg:py-12 bg-gray-50">
+      <div className="container xl:w-[90%] mx-auto px-6 lg:px-8">
         <div className="text-center mb-12 lg:mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-[#4CAF4F]">
             OUR CLIENTS
           </h2>
         </div>
-        <div className="relative">
+        <div
+          className="relative mx-auto overflow-hidden"
+          style={{ width: "min(90rem, 100%)" }}
+        >
           <div
             ref={carouselRef}
             className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4"
           >
             {duplicatedClients.map((logo, index) => (
-              <div
+              <motion.div
                 key={index}
                 className="flex-shrink-0 w-48 h-40 flex items-center justify-center p-4 lg:p-6 border-2 border-gray-200 rounded-xl bg-white shadow-md mx-4"
+                initial={{ opacity: 0, scale: 0.5 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
               >
                 <img
                   src={`/src/assets/BNI_Client_logos/${logo}`}
                   alt={`Client Logo ${index + 1}`}
                   className="max-h-full max-w-full object-contain"
                 />
-              </div>
+              </motion.div>
             ))}
           </div>
           <button
             onClick={() => scroll(-1)}
-            className="absolute top-1/2 -left-4 transform -translate-y-1/2 bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 p-3 text-lg rounded-full shadow-md z-10 transition-all duration-300"
+            className="z-100 absolute top-1/2 -left-1 transform -translate-y-1/2 bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 p-3 text-lg rounded-full shadow-md  transition-all duration-300"
           >
             <FontAwesomeIcon icon={faChevronLeft} />
           </button>
           <button
             onClick={() => scroll(1)}
-            className="absolute top-1/2 -right-4 transform -translate-y-1/2 bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 p-3 text-lg rounded-full shadow-md z-10 transition-all duration-300"
+            className="z-100 absolute top-1/2 -right-1 transform -translate-y-1/2 bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 p-3 text-lg rounded-full shadow-md  transition-all duration-300"
           >
             <FontAwesomeIcon icon={faChevronRight} />
           </button>
@@ -736,8 +633,12 @@ const ClientTestimonials = () => {
     return () => window.removeEventListener("resize", updateItemsPerPage);
   }, [updateItemsPerPage]);
 
+  const scroll = (direction) => {
+    setCurrentPage((prev) => (prev + direction + totalPages) % totalPages);
+  };
+
   const advancePage = useCallback(() => {
-    setCurrentPage((prev) => (prev + 1) % totalPages);
+    scroll(1);
   }, [totalPages]);
 
   useEffect(() => {
@@ -754,8 +655,8 @@ const ClientTestimonials = () => {
   }, [currentPage, itemsPerPage, testimonials.length]);
 
   return (
-    <section className="min-h-[65vh] md:min-h-[70vh] lg:min-h-[60vh] flex flex-col justify-center py-20 lg:py-32 bg-[#E6FFE7]">
-      <div className="container mx-auto px-6 lg:px-8 relative">
+    <section className="min-h-[60vh] md:min-h-[70vh] lg:min-h-[60vh] flex flex-col justify-center py-20 lg:py-12 bg-[#E6FFE7]">
+      <div className="container xl:w-[90%] m-1 mx-auto px-6 lg:px-8 relative">
         <SectionTitle>Client Testimonial</SectionTitle>
         <div className="relative overflow-hidden mt-7">
           <div
@@ -763,12 +664,16 @@ const ClientTestimonials = () => {
             className="flex transition-transform duration-500 ease-in-out"
           >
             {testimonials.map((t, i) => (
-              <div
+              <motion.div
                 key={i}
                 className="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-4"
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: i * 0.2 }}
+                viewport={{ once: true }}
               >
                 <div
-                  className={`bg-white rounded-lg p-8 shadow-lg h-full ${ 
+                  className={`bg-white rounded-lg p-8 shadow-lg h-full ${
                     t.isFeatured ? "border-2 border-[#4CAF4F]" : ""
                   }`}
                 >
@@ -804,9 +709,21 @@ const ClientTestimonials = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
+          <button
+            onClick={() => scroll(-1)}
+            className="absolute top-1/2 -left-1 transform -translate-y-1/2 bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 p-3 text-lg rounded-full shadow-md z-10 transition-all duration-300"
+          >
+            <FontAwesomeIcon icon={faChevronLeft} />
+          </button>
+          <button
+            onClick={() => scroll(1)}
+            className="absolute top-1/2 -right-1 transform -translate-y-1/2 bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 p-3 text-lg rounded-full shadow-md z-10 transition-all duration-300"
+          >
+            <FontAwesomeIcon icon={faChevronRight} />
+          </button>
         </div>
       </div>
     </section>
@@ -843,12 +760,16 @@ const Training = () => {
   return (
     <section className=" py-12 lg:py-15">
       <SectionTitle>Training</SectionTitle>
-      <div className="container mt-8 mx-auto px-6 lg:px-8">
+      <div className="container xl:w-[90%] mt-8 mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {trainingCards.map((card, index) => (
-            <div
+            <motion.div
               key={index}
               className="bg-[#d9ffd9] rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.2 }}
+              viewport={{ once: true }}
             >
               <div className="p-8 text-center">
                 <div
@@ -869,10 +790,11 @@ const Training = () => {
                   href="#"
                   className="mt-6 inline-block text-green-500 font-semibold hover:text-green-600 transition-colors duration-300"
                 >
-                  Learn More <FontAwesomeIcon icon={faArrowRight} className="ml-2" />
+                  Learn More{" "}
+                  <FontAwesomeIcon icon={faArrowRight} className="ml-2" />
                 </a>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -910,7 +832,7 @@ const StudentTestimonials = () => {
   };
 
   return (
-    <section className="min-h-[75vh] md:min-h-[80vh] lg:min-h-[70vh] flex flex-col justify-center py-20 lg:py-32 bg-gradient-to-br from-gray-50 to-gray-200 overflow-hidden">
+    <section className="min-h-[75vh] md:min-h-[80vh] lg:min-h-[70vh] flex flex-col justify-center py-20 lg:py-16 bg-gradient-to-br from-gray-50 to-gray-200 overflow-hidden">
       <div className="container mx-auto relative px-6 lg:px-8">
         <SectionTitle>What Our Students Say</SectionTitle>
         <div className="relative mt-7 w-full max-w-4xl mx-auto h-auto">
@@ -922,12 +844,15 @@ const StudentTestimonials = () => {
                   currentIndex === i ? "opacity-100" : "opacity-0"
                 }`}
               >
-                <div
+                <motion.div
                   className={`flex flex-col md:flex-row items-center justify-center h-full transform transition-transform duration-1000 ease-in-out ${ 
                     currentIndex === i
                       ? "scale-100 translate-y-0"
                       : "scale-95 translate-y-10"
                   }`}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 1 }}
                 >
                   <div className="w-full md:w-2/5 bg-white p-8 lg:p-10 rounded-2xl shadow-2xl relative flex flex-col justify-center z-10 order-2 md:order-1 h-full">
                     <div className="absolute -top-6 -left-6 text-8xl md:text-9xl text-green-100/50 z-0">
@@ -952,7 +877,7 @@ const StudentTestimonials = () => {
                       className="w-full h-full object-contain rounded-2xl"
                     />
                   </div>
-                </div>
+                </motion.div>
               </div>
             ))}
           </div>
@@ -997,7 +922,7 @@ const StudentTestimonials = () => {
 const Careers = () => (
   <section
     id="career"
-    className="py-20 lg:py-32 bg-gray-100"
+    className="py-20 lg:py-12 bg-gray-100"
     style={{
       backgroundImage:
         "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234caf4f' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
@@ -1013,7 +938,13 @@ const Careers = () => (
           our creative team. Explore the opportunities to grow with us.
         </p>
       </div>
-      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden group">
+      <motion.div
+        className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden group"
+        initial={{ opacity: 0, y: 100 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+      >
         <div className="md:flex">
           <div className="md:w-1/2">
             <img
@@ -1041,14 +972,14 @@ const Careers = () => (
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   </section>
 );
 
 // Contact Component
 const Contact = () => (
-  <section id="contact" className="max-h-[80vh]h-auto flex flex-col justify-center py-20 lg:py-32">
+  <section id="contact" className="max-h-[80vh]h-auto flex flex-col justify-center py-20 lg:py-12">
     <div className="container mx-auto px-6 lg:px-8">
       <div className="text-center mb-12 lg:mb-16">
         <h2 className="text-4xl lg:text-5xl font-bold text-[#4CAF4F]">
@@ -1060,7 +991,13 @@ const Contact = () => (
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto bg-white shadow-2xl rounded-2xl flex flex-col md:flex-row overflow-hidden">
+      <motion.div
+        className="max-w-6xl mx-auto bg-white shadow-2xl rounded-2xl flex flex-col md:flex-row overflow-hidden"
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+      >
         <div className="w-full md:w-1/3 bg-[#4CAF4F] text-white p-8 lg:p-12 relative overflow-hidden">
           {/* decorative circles */}
           <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-white/10 rounded-full"></div>
@@ -1213,110 +1150,9 @@ const Contact = () => (
             </div>
           </form>
         </div>
-      </div>
+      </motion.div>
     </div>
   </section>
-);
-
-// Footer Component
-const Footer = () => (
-  <footer className="bg-[#4CAF4F] text-white pt-16 pb-8">
-    <div className="container mx-auto px-6 lg:px-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-        <div className="col-span-1 md:col-span-2 lg:col-span-1">
-          <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Reach us</h4>
-          <div className="space-y-4 text-sm sm:text-base md:text-lg">
-            <div className="flex items-center">
-              <FontAwesomeIcon icon={faPhoneAlt} className="mr-3" />
-              <span>+91 9840289462</span>
-            </div>
-            <div className="flex items-center">
-              <FontAwesomeIcon icon={faEnvelope} className="mr-3" />
-              <span>greenefx.media@gmail.com</span>
-            </div>
-            <div className="flex items-start">
-              <FontAwesomeIcon icon={faMapMarkerAlt} className="mr-3 mt-1" />
-              <span>
-                #508, 1st Floor R.T.O Road, Sathuvachari Vellore-632009
-              </span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Company</h4>
-          <ul className="space-y-2 text-sm sm:text-base md:text-lg">
-            <li>
-              <a href="#" className="hover:underline">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Legal</h4>
-          <ul className="space-y-2 text-sm sm:text-base md:text-lg">
-            <li>
-              <a href="#" className="hover:underline">
-                Privacy Policy
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Terms & Services
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Terms of Use
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Quick Links</h4>
-          <ul className="space-y-2 text-sm sm:text-base md:text-lg">
-            <li>
-              <a href="#" className="hover:underline">
-                Downloads
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Forum
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div className="col-span-1 md:col-span-2 lg:col-span-1">
-          <div className="bg-gray-800 p-6 rounded-lg">
-            <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Join Our YOUTUBE CHANNEL</h4>
-            <div className="flex">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="w-full bg-gray-700 text-white px-3 py-2 rounded-l-md focus:outline-none text-sm sm:text-base md:text-lg"
-              />
-              <button className="bg-gray-600 px-4 rounded-r-md hover:bg-gray-500">
-                Subscribe
-              </button>
-            </div>
-            <p className="text-xs sm:text-sm md:text-base text-gray-400 mt-4">
-              * Will send you weekly updates for your better business
-              improvement.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="border-t border-white/20 mt-12 pt-6 text-center text-xs sm:text-sm md:text-base">
-        <p>Copyright © 2025 GreenEFX . All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
 );
 
 // Main App Component
@@ -1326,14 +1162,30 @@ export default function App() {
       <Navbar />
       <Hero />
       <main>
-        <AboutUs />
-        <Services />
-        <OurClients />
-        <ClientTestimonials />
-        <Training />
-        <StudentTestimonials />
-        <Careers />
-        <Contact />
+        <AnimatedSection>
+          <AboutUs />
+        </AnimatedSection>
+        <AnimatedSection>
+          <Services />
+        </AnimatedSection>
+        <AnimatedSection>
+          <OurClients />
+        </AnimatedSection>
+        <AnimatedSection>
+          <ClientTestimonials />
+        </AnimatedSection>
+        <AnimatedSection>
+          <Training />
+        </AnimatedSection>
+        <AnimatedSection>
+          <StudentTestimonials />
+        </AnimatedSection>
+        <AnimatedSection>
+          <Careers />
+        </AnimatedSection>
+        <AnimatedSection>
+          <Contact />
+        </AnimatedSection>
       </main>
       <Footer />
     </>

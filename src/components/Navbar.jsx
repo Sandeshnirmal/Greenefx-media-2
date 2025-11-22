@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom"; // Assuming you are using React Router
+import { Link } from "react-router-dom";
 
-//Navbar Component
-const Navbar = () => {
+const Navbar = ({ theme = 'dark' }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [navState, setNavState] = useState({ visible: true, top: true });
 
@@ -22,68 +21,72 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navClasses = `fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+  const isLight = theme === 'light';
+
+  const navClasses = `fixed top-0 left-0 right-0 z-50 duration-300 ${
     navState.visible ? "translate-y-0" : "-translate-y-full"
   } ${
-    navState.top ? "bg-transparent text-white" : "bg-white text-black shadow-md"
+    navState.top ? (isLight ? "bg-transparent text-black" : "bg-transparent text-white") : "bg-white text-black shadow-md"
   }`;
-  const textClasses = navState.top ? "text-white" : "text-black";
+  const textClasses = navState.top ? (isLight ? "text-black" : "text-white") : "text-black";
   const buttonClasses = navState.top
-    ? "border-white text-white hover:border-green-500 hover:bg-green-500 hover:text-white"
+    ? (isLight
+        ? "border-black text-black hover:bg-black hover:text-white"
+        : "border-white text-white hover:border-green-500 hover:bg-green-500 hover:text-white")
     : "border-green-500 text-green-500 hover:bg-green-500 hover:text-white";
-  const mobileMenuButtonClasses = navState.top ? "text-white" : "text-black";
+  const mobileMenuButtonClasses = navState.top ? (isLight ? "text-black" : "text-white") : "text-black";
 
   return (
     <nav className={navClasses}>
-      <div className=" mx-auto px-10 sm:px-6 lg:px-8 py-4">
-        <div className="flex justify-around items-center ">
+      <div className=" mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="ml-[5%] mr-[7%] flex justify-evenly items-center ">
           <div className="flex-shrink-0 ">
             <img
-              // NOTE: You will need to add your logo to the specified src path
-              src="/src/assets/Gefx_logo.webp"
+              src="src/assets/Gefx_logo.webp"
               alt="Greens Logo"
-              className="h-12 w-auto transition-all duration-300"
+              className="h-[5vw] md:h-[4vw] w-auto transition-all duration-300"
               onError={(e) => {
                 e.target.onerror = null;
                 e.target.src =
-                  "https://placehold.co/150x50/transparent/ffffff?text=Greenefx";
+                  "https://placehold.co/150x50/transparent/333333?text=Logo";
               }}
             />
           </div>
           <ul
-            className={`hidden md:flex items-center text-lg lg:space-x-10 font-semibold ${textClasses}`}
+            className={`hidden md:flex items-center text-[1.3vw] lg:space-x-10 font-semibold ${textClasses}`}
           >
             <li>
-              <a href="#about" className="hover:opacity-75 transition-opacity">
+              <a href="/#about" className="hover:opacity-75 transition-opacity">
                 About
               </a>
             </li>
-            <li>
-              <Link
-                to="/courses"
-                className="hover:opacity-75 transition-opacity"
-              >
-                Training
-              </Link>
-            </li>
+
             <li>
               <Link to="/services" className="hover:opacity-75">
                 Service
               </Link>
             </li>
             <li>
-              <a href="#career" className="hover:opacity-75 transition-opacity">
+              <Link
+                to="/Courses"
+                className="hover:opacity-75 transition-opacity"
+              >
+                Training
+              </Link>
+            </li>
+            <li>
+              <a href="/#career" className="hover:opacity-75 transition-opacity">
                 Career
               </a>
             </li>
             <li>
-              <a href="#" className="hover:opacity-75 transition-opacity">
+              <a href="/blog" className="hover:opacity-75 transition-opacity">
                 Blog
               </a>
             </li>
           </ul>
           <a
-            href="#"
+            href="#contact"
             className={`hidden md:block bg-transparent border-2 rounded-lg text-base px-6 lg:px-8 py-2 lg:py-3 font-semibold transition-all duration-300  ${buttonClasses}`}
           >
             Enquire Now
@@ -103,7 +106,11 @@ const Navbar = () => {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
-                  d="M4 6h16M4 12h16m-7 6h7"
+                  d={
+                    isMenuOpen
+                      ? "M6 18L18 6M6 6l12 12"
+                      : "M4 6h16M4 12h16m-7 6h7"
+                  }
                 ></path>
               </svg>
             </button>
@@ -124,14 +131,14 @@ const Navbar = () => {
                 </a>
               </li>
               <li>
-                <Link to="/courses" className="hover:opacity-75">
+                <a href="Course.jsx" className="hover:opacity-75">
                   Training
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/services" className="hover:opacity-75">
-                  Training
-                </Link>
+                <a href="#" className="hover:opacity-75">
+                  Services
+                </a>
               </li>
               <li>
                 <a href="#career" className="hover:opacity-75">

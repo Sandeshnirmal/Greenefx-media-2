@@ -1,207 +1,98 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+// Removed Link import as it's not used in this single-file structure
+// import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faPhoneAlt,
   faEnvelope,
   faMapMarkerAlt,
+  faArrowLeft, // Added for back button
 } from "@fortawesome/free-solid-svg-icons";
-import {
-  faTwitter,
-  faInstagram,
-} from "@fortawesome/free-brands-svg-icons";
-import { gsap } from "gsap";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+// Removed brand icons as they weren't used in the footer
+// import {
+//   faTwitter,
+//   faInstagram,
+// } from "@fortawesome/free-brands-svg-icons";
+// Removed gsap as the modal animation is no longer used
+// import { gsap } from "gsap";
 
-// Data for the portfolio videos
+// --- Data for the portfolio videos (Expanded) ---
 const portfolioVideos = [
   {
-    id: "veX64abmeuQ", // Example: Blender Open Movie
+    id: "veX64abmeuQ", // Tears of Steel
     title: "Tears of Steel - Sci-Fi Short Film",
     description:
       "A showcase of advanced VFX, compositing, and 3D animation to create a compelling sci-fi narrative. This project involved a team of artists and developers pushing the boundaries of what is possible with open-source technology. The final result is a visually stunning short film that has been acclaimed at various festivals.",
     category: "VFX & Animation",
-    image: "/src/assets/mqdefault_6s.webp",
+    image: "https://i.ytimg.com/vi/veX64abmeuQ/mqdefault.jpg", // Using direct mq image
   },
   {
-    id: "f_ngITL9ku4", // Example: Blender Open Movie
+    id: "f_ngITL9ku4", // Sintel
     title: "Sintel - Animated Fantasy Short Film",
     description:
       "A classic example of character animation and fantasy world-building using open-source tools. This emotional story showcases our expertise in character design, rigging, and animation, bringing a powerful narrative to life through compelling visuals.",
     category: "VFX & Animation",
-    image: "/src/assets/mqdefault_6s.webp",
+    image: "https://i.ytimg.com/vi/f_ngITL9ku4/mqdefault.jpg", // Using direct mq image
   },
   {
-    id: "EZ7VTKX7nC0", // Example: Product Visualization
+    id: "EZ7VTKX7nC0", // Furniture
     title: "Modern Furniture Visualization",
     description:
       "Photorealistic 3D rendering and animation for a high-end furniture product line. We focused on capturing the intricate details of the materials, from the wood grain to the fabric textures, to create a truly immersive and realistic product showcase that helped the client boost their online sales significantly.",
     category: "3D Animation",
-    image: "/src/assets/3d_2.webp",
+    image: "https://i.ytimg.com/vi/EZ7VTKX7nC0/mqdefault.jpg", // Placeholder, original path was local
+  },
+  {
+    id: "Rj4snzWefn8", // Caminandes 2
+    title: "Caminandes 2: Gran Dillama",
+    description:
+      "A fun and fast-paced animated short featuring a persistent llama and two pesky penguins. This project highlights our skills in comedic timing, character animation, and vibrant environment creation.",
+    category: "VFX & Animation",
+    image: "https://i.ytimg.com/vi/Rj4snzWefn8/mqdefault.jpg",
+  },
+  {
+    id: "BBgghnQF6E4", // Cosmos Laundromat
+    title: "Cosmos Laundromat - First Cycle",
+    description:
+      "A surreal and visually rich story of a depressed sheep who finds himself in a bizarre laundromat. This film showcases complex character performance, detailed texturing, and imaginative world-building.",
+    category: "VFX & Animation",
+    image: "https://i.ytimg.com/vi/BBgghnQF6E4/mqdefault.jpg",
+  },
+  {
+    id: "m-h_A_m2KYA", // Glass Half
+    title: "Glass Half - Animated Short",
+    description:
+      "A stylistic and minimalist animated short exploring different perspectives. This project demonstrates our versatility in animation styles, focusing on strong posing and expressive character acting.",
+    category: "3D Animation",
+    image: "https://i.ytimg.com/vi/m-h_A_m2KYA/mqdefault.jpg",
+  },
+  {
+    id: "WhWc3b3KhnY", // Spring
+    title: "Spring - Animated Fantasy Short",
+    description:
+      "A beautiful and poetic story of a young shepherd girl and her dog who face ancient spirits to bring about the change of seasons. Features stunning environment design and particle effects.",
+    category: "VFX & Animation",
+    image: "https://i.ytimg.com/vi/WhWc3b3KhnY/mqdefault.jpg",
+  },
+  {
+    id: "HjHiC0mt4Ts", // Agent 327
+    title: "Agent 327: Operation Barbershop",
+    description:
+      "An action-packed animated short based on the classic Dutch comic series. This film serves as a testbed for realistic character animation, complex action choreography, and detailed environment modeling.",
+    category: "VFX & Animation",
+    image: "https://i.ytimg.com/vi/HjHiC0mt4Ts/mqdefault.jpg",
   },
 ];
 
-//Navbar Component
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [navState, setNavState] = useState({ visible: true, top: true });
-
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const visible = lastScrollY > currentScrollY || currentScrollY < 10;
-      const top = currentScrollY < 50;
-
-      setNavState({ visible, top });
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navClasses = `fixed top-0 left-0 right-0 z-50 duration-300 ${
-    navState.visible ? "translate-y-0" : "-translate-y-full"
-  } ${
-    navState.top ? "bg-transparent text-white" : "bg-white text-black shadow-md"
-  }`;
-  const textClasses = navState.top ? "text-black" : "text-black";
-  const buttonClasses = navState.top
-    ? "border-green-500 text-green-500 hover:bg-green-500 hover:text-white"
-    : "border-green-500 text-green-500 hover:bg-green-500 hover:text-white";
-  const mobileMenuButtonClasses = navState.top ? "text-white" : "text-black";
-
-  return (
-    <nav className={navClasses}>
-      <div className=" mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="conatiner flex justify-evenly items-center ">
-          <div className="flex-shrink-0 ">
-            <img
-              src="/src/assets/Gefx_logo.webp"
-              alt="Greens Logo"
-              className="h-12 md:h-16 transition-all duration-300"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src =
-                  "https://placehold.co/150x50/transparent/333333?text=Logo";
-              }}
-            />
-          </div>
-          <ul
-            className={`hidden md:flex items-center text-lg lg:space-x-10 font-semibold ${textClasses}`}
-          >
-            <li>
-                <Link to="/" className="hover:opacity-75 transition-opacity">About</Link>
-            </li>
-            <li>
-              <Link
-                to="/Courses"
-                className="hover:opacity-75 transition-opacity"
-              >
-                Training
-              </Link>
-            </li>
-            <li>
-              <Link to="/services" className="hover:opacity-75">
-                Service
-              </Link>
-            </li>
-            <li>
-              <a href="#career" className="hover:opacity-75 transition-opacity">
-                Career
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:opacity-75 transition-opacity">
-                Blog
-              </a>
-            </li>
-          </ul>
-          <a
-            href="#"
-            className={`hidden md:block bg-transparent border-2 rounded-lg text-base px-6 lg:px-8 py-2 lg:py-3 font-semibold transition-all duration-300  ${buttonClasses}`}
-          >
-            Enquire Now
-          </a>
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className={`${mobileMenuButtonClasses} focus:outline-none`}
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d={
-                    isMenuOpen
-                      ? "M6 18L18 6M6 6l12 12"
-                      : "M4 6h16M4 12h16m-7 6h7"
-                  }
-                ></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-        {isMenuOpen && (
-          <div
-            className={`md:hidden mt-4 rounded-md ${
-              navState.top ? "bg-black/20 backdrop-blur-sm" : "bg-white"
-            }`}
-          >
-            <ul
-              className={`flex flex-col items-center space-y-4 font-semibold py-4 ${textClasses}`}
-            >
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="Course.jsx" className="hover:opacity-75">
-                  Training
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href="#career" className="hover:opacity-75">
-                  Career
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:opacity-75">
-                  Blog
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className={`block rounded-lg px-6 py-2 font-semibold ${buttonClasses}`}
-                >
-                  Enquire Now
-                </a>
-              </li>
-            </ul>
-          </div>
-        )}
-      </div>
-    </nav>
-  );
-};
-
-// Reusable component for a single portfolio video card in the grid
-const PortfolioCard = ({ video }) => (
-  <div className="bg-white rounded-xl shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300 ease-in-out border border-gray-100/50 h-full flex flex-col">
+// --- Reusable Portfolio Card Component ---
+// Now accepts an onClick prop
+const PortfolioCard = ({ video, onClick }) => (
+  <div
+    onClick={onClick}
+    className="bg-white rounded-xl shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300 ease-in-out border border-gray-100/50 h-full flex flex-col cursor-pointer"
+  >
     <div className="relative">
       <img
         src={video.image}
@@ -235,49 +126,21 @@ const PortfolioCard = ({ video }) => (
       <h3 className="text-xl font-bold text-gray-800 mt-2 mb-3">
         {video.title}
       </h3>
-      <p className="text-gray-600 text-base leading-relaxed flex-grow">
+      <p className="text-gray-600 text-base leading-relaxed flex-grow line-clamp-3">
         {video.description}
       </p>
     </div>
   </div>
 );
 
-// View for displaying the grid of all portfolio items
-const PortfolioGridView = () => {
-  const [selectedVideo, setSelectedVideo] = useState(null);
-  const modalContentRef = useRef(null);
-
-  // GSAP animation for the modal
-  useEffect(() => {
-    if (selectedVideo && modalContentRef.current) {
-      gsap.fromTo(
-        modalContentRef.current,
-        {
-          boxShadow: "1 2 3 3px rgba(76, 175, 79, 0.7)",
-        },
-        {
-          boxShadow: "0 0 20px 10px rgba(76, 175, 79, 0)",
-          duration: 1.5,
-          repeat: -1,
-          yoyo: true,
-          ease: "power1.inOut",
-        }
-      );
-    }
-  }, [selectedVideo]);
-
-  const filteredVideos = portfolioVideos.filter(video =>
-    video.category.toLowerCase().includes('3d animation') ||
-    video.category.toLowerCase().includes('vfx')
+// --- View for the Portfolio Grid ---
+// Simplified to only show the grid
+const PortfolioGridView = ({ videos, onVideoSelect }) => {
+  const filteredVideos = videos.filter(
+    (video) =>
+      video.category.toLowerCase().includes("3d animation") ||
+      video.category.toLowerCase().includes("vfx")
   );
-
-  const openModal = (video) => {
-    setSelectedVideo(video);
-  };
-
-  const closeModal = () => {
-    setSelectedVideo(null);
-  };
 
   return (
     <div className="bg-gray-50 font-sans">
@@ -288,165 +151,132 @@ const PortfolioGridView = () => {
               3D Animation & VFX Portfolio
             </h1>
             <p className="max-w-2xl mx-auto text-lg text-gray-600">
-              A collection of our finest work in 3D animation and visual effects.
+              A collection of our finest work in 3D animation and visual
+              effects.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
             {filteredVideos.map((video) => (
-              <div
+              <PortfolioCard
                 key={video.id}
-                className="no-underline h-full cursor-pointer"
-                onClick={() => openModal(video)}
-              >
-                <PortfolioCard video={video} />
-              </div>
+                video={video}
+                onClick={() => onVideoSelect(video)}
+              />
             ))}
           </div>
         </div>
       </main>
-
-      {selectedVideo && (
-        <div className="fixed inset-0 bg-white z-50 flex items-center justify-center">
-            <div ref={modalContentRef} className="relative w-full h-full flex items-center justify-center">
-                <button
-                    onClick={closeModal}
-                    className="absolute top-5 right-5 text-gray-800 text-4xl z-20"
-                >
-                    &times;
-                </button>
-
-                <div className="max-w-7xl w-full mx-auto p-4 md:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
-                    <div className="lg:col-span-3 relative" style={{ paddingBottom: "56.25%" }}>
-                        <iframe
-                            className="absolute top-0 left-0 w-full h-full rounded-lg shadow-2xl"
-                            src={`https://www.youtube.com/embed/${selectedVideo.id}?autoplay=1&rel=0&showinfo=0`}
-                            title={selectedVideo.title}
-                            frameBorder="1"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                        ></iframe>
-                    </div>
-                    <div className="lg:col-span-2 text-gray-800">
-                        <p className="text-sm font-semibold text-green-600 uppercase tracking-wider">
-                            {selectedVideo.category}
-                        </p>
-                        <h2 className="text-3xl md:text-4xl font-bold my-3">{selectedVideo.title}</h2>
-                        <p className="text-gray-600 text-lg leading-relaxed">{selectedVideo.description}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-      )}
     </div>
   );
 };
 
-// Footer Component
-const Footer = () => (
-  <footer className="bg-[#4CAF4F] text-white pt-16 pb-8">
-    <div className="container mx-auto px-6 lg:px-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-        <div className="col-span-1 md:col-span-2 lg:col-span-1">
-          <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Reach us</h4>
-          <div className="space-y-4 text-sm sm:text-base md:text-lg">
-            <div className="flex items-center">
-              <FontAwesomeIcon icon={faPhoneAlt} className="mr-3" />
-              <span>+91 9840289462</span>
-            </div>
-            <div className="flex items-center">
-              <FontAwesomeIcon icon={faEnvelope} className="mr-3" />
-              <span>greenefx.media@gmail.com</span>
-            </div>
-            <div className="flex items-start">
-              <FontAwesomeIcon icon={faMapMarkerAlt} className="mr-3 mt-1" />
-              <span>
-                #508, 1st Floor R.T.O Road, Sathuvachari Vellore-632009
-              </span>
+// --- NEW: View for the Video Detail Page ---
+const VideoDetailPage = ({ video, allVideos, onVideoSelect, onGoBack }) => {
+  // Filter out the current video to get the list of "other" videos
+  const otherVideos = allVideos.filter((v) => v.id !== video.id);
+
+  return (
+    <div className="bg-white font-sans pt-24 md:pt-32 pb-20">
+      <div className="container mx-auto px-4">
+        {/* --- Back Button --- */}
+        <button
+          onClick={onGoBack}
+          className="mb-8 inline-flex items-center text-lg text-green-600 hover:text-green-800 font-semibold transition-colors duration-300 group"
+        >
+          <FontAwesomeIcon
+            icon={faArrowLeft}
+            className="mr-2 transform group-hover:-translate-x-1 transition-transform"
+          />
+          Back to Portfolio
+        </button>
+
+        {/* --- Main Video and Description --- */}
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 mb-16">
+          {/* --- Video Player --- */}
+          <div className="w-full lg:w-2/3">
+            <div
+              className="relative shadow-2xl rounded-lg overflow-hidden"
+              style={{ paddingBottom: "56.25%" }}
+            >
+              <iframe
+                className="absolute top-0 left-0 w-full h-full"
+                src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&showinfo=0`}
+                title={video.title}
+                frameBorder="0" // Changed to 0
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
             </div>
           </div>
-        </div>
-        <div>
-          <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Company</h4>
-          <ul className="space-y-2 text-sm sm:text-base md:text-lg">
-            <li>
-              <a href="#" className="hover:underline">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Legal</h4>
-          <ul className="space-y-2 text-sm sm:text-base md:text-lg">
-            <li>
-              <a href="#" className="hover:underline">
-                Privacy Policy
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Terms & Services
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Terms of Use
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Quick Links</h4>
-          <ul className="space-y-2 text-sm sm:text-base md:text-lg">
-            <li>
-              <a href="#" className="hover:underline">
-                Downloads
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Forum
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div className="col-span-1 md:col-span-2 lg:col-span-1">
-          <div className="bg-gray-800 p-6 rounded-lg">
-            <h4 className="font-bold text-base sm:text-lg md:text-xl mb-4">Join Our YOUTUBE CHANNEL</h4>
-            <div className="flex">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="w-full bg-gray-700 text-white px-3 py-2 rounded-l-md focus:outline-none text-sm sm:text-base md:text-lg"
-              />
-              <button className="bg-gray-600 px-4 rounded-r-md hover:bg-gray-500">
-                Subscribe
-              </button>
-            </div>
-            <p className="text-xs sm:text-sm md:text-base text-gray-400 mt-4">
-              * Will send you weekly updates for your better business
-              improvement.
+
+          {/* --- Video Details --- */}
+          <div className="w-full lg:w-1/3">
+            <p className="text-sm font-semibold text-green-600 uppercase tracking-wider">
+              {video.category}
+            </p>
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 my-3">
+              {video.title}
+            </h1>
+            <p className="text-gray-700 text-lg leading-relaxed">
+              {video.description}
             </p>
           </div>
         </div>
-      </div>
-      <div className="border-t border-white/20 mt-12 pt-6 text-center text-xs sm:text-sm md:text-base">
-        <p>Copyright © 2025 GreenEFX . All rights reserved.</p>
+
+        {/* --- More Videos Section --- */}
+        <div>
+          <h2 className="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-gray-200 pb-4">
+            More Videos
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {otherVideos.map((v) => (
+              // Using PortfolioCard again for consistency
+              <PortfolioCard
+                key={v.id}
+                video={v}
+                onClick={() => onVideoSelect(v)}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
-  </footer>
-);
+  );
+};
 
+// --- Main Service1 Component (State Manager) ---
 export default function Service1() {
+  // State to track which video is selected. null means grid view.
+  const [selectedVideo, setSelectedVideo] = useState(null);
+
+  // Set the selected video, which will trigger the detail page view
+  const handleVideoSelect = (video) => {
+    setSelectedVideo(video);
+    window.scrollTo(0, 0); // Scroll to top on new page view
+  };
+
+  // Go back to the grid view
+  const handleGoBack = () => {
+    setSelectedVideo(null);
+  };
+
   return (
     <>
-      <Navbar />
-      <PortfolioGridView />
+      <Navbar theme='light' />
+      {/* Conditionally render the grid or the detail page */}
+      {selectedVideo ? (
+        <VideoDetailPage
+          video={selectedVideo}
+          allVideos={portfolioVideos}
+          onVideoSelect={handleVideoSelect} // Allows clicking related videos
+          onGoBack={handleGoBack}
+        />
+      ) : (
+        <PortfolioGridView
+          videos={portfolioVideos}
+          onVideoSelect={handleVideoSelect}
+        />
+      )}
       <Footer />
     </>
   );
